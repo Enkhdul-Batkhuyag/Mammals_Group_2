@@ -26,4 +26,7 @@ echo "# Output Data: Final results: tables, files you will report." > output_dat
 # Remove input_data from gitignore file
 nano .gitignore
 # Script to download CDS and proteins
+datasets download genome taxon "Homo sapiens" --reference --assembly-source RefSeq --include cds,protein --filename input_data/Homo_sapiens.zip
 
+unzip input_data/Homo_sapiens.zip -d input_data/Homo_sapiens
+ls -R input_data/Homo_sapiens
