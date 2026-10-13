@@ -1,0 +1,18 @@
+| Class | Species | Common name |
+
+| --- | --- | --- |
+| Mammals | *Homo sapiens* | Human |
+| | *Mus musculus* | Mouse |
+| | *Bos taurus* | Cow |
+| Birds | *Gallus gallus* | Chicken |
+| | *Taeniopygia guttata* | Zebra finch |
+| | *Anas platyrhynchos* | Mallard duck |
+| Reptiles | *Anolis carolinensis* | Green anole lizard |
+| | *Alligator mississippiensis* | American alligator |
+| | *Chrysemys picta* | Painted turtle |
+| Amphibians | *Xenopus tropicalis* | Western clawed frog |
+| | *Rana temporaria* | Common frog |
+| | *Bufo bufo* | Common toad |
+| Fishes | *Danio rerio* | Zebrafish |
+| | *Oryzias latipes* | Medaka |
+| | *Takifugu rubripes* | Pufferfish |
