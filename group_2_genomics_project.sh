@@ -1,0 +1,29 @@
+#### GENOMICS PROJECT
+#---------------------------------------------------#
+#### !/bin/bash
+#---------------------------------------------------#
+#group_2_genomics_project.sh
+#---------------------------------------------------#
+# Authors:
+#   - Enkhdul Batkhuyag
+#   - Ciara Briones 
+#   - Nomthandanzo 
+#   - Jason Looney
+#   - Amber Wright
+# Version 1.0 Nov 2023
+WORKDIR="Mammals_Group_2"
+INPUTDIR="input_data"
+OUTDIR="output_data"
+ANALYSISDIR="analysis"
+SRCDIR="src"
+# Go to Mammals_Group_2 working directory
+cd WORKDIR
+# Make input_data, output_data, and analysis directories. Include README.d file
+mkdir -p input_data analysis output_data
+echo "# Input Data: Raw data that you download. **Never** modify it. Everything from NCBI goes here." > input_data/README.md
+echo "# Analysis: Intermediate files: the work in progress." > analysis/README.md
+echo "# Output Data: Final results: tables, files you will report." > output_data/README.md
+# Remove input_data from gitignore file
+nano .gitignore
+# Script to download CDS and proteins
+
