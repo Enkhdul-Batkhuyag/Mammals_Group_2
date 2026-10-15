@@ -1,0 +1,26 @@
+{
+"apiVersion": "V2",
+"assemblies": [
+{
+  "files": [
+    {
+      "filePath": "assembly_data_report.jsonl",
+      "fileType": "DATA_REPORT",
+      "uncompressedLengthBytes": "4026"
+    }
+  ]
+},{
+  "accession": "GCF_052040795.2",
+  "files": [
+    {
+      "filePath": "GCF_052040795.2/cds_from_genomic.fna",
+      "fileType": "CDS_NUCLEOTIDE_FASTA",
+      "uncompressedLengthBytes": "262572426"
+    },
+    {
+      "filePath": "GCF_052040795.2/protein.faa",
+      "fileType": "PROTEIN_FASTA",
+      "uncompressedLengthBytes": "79981652"
+    }
+  ]
+}]}

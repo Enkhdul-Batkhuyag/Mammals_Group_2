@@ -12,10 +12,10 @@
 
 <br>
 
-### 1.
+### 1. Creating Directories
 Create the `input_data`, `analysis` and `output_data` directories under `Mammals_Group2` subdirectory in `genomics_project` main directory
 
-### 2.
+### 2. Creating .txt File
 
 Under `input_data` directory, create a file called `species.txt`
 
@@ -28,7 +28,7 @@ wc -l species.txt
 ```
 
 To save changes in the server:
-```
+```bash
 Git pull (to download the latest changes from GitHub into local project)
 Git add "file_name"
 Git commit
@@ -51,7 +51,17 @@ Inside `input_data`, create a file named `species.txt` write down **ONLY** the s
 
 <br>
 
-
-
-
+### 3. Downloading file from the NCBI dataset
+Use this loop to download multiple files of the species listed on the species.txt file.
+```bash
+while read -r Species || [[ -n "$Species" ]]
+    do 
+    SP="${Species// /_}"
+    datasets download genome taxon "${Species}" --reference --assembly-source RefSeq --include cds,protein --filename input_data/"${SP}".zip
+    unzip -o input_data/"${SP}".zip -d input_data/"${SP}"
+    echo "Downloading ${Species}..." 
+    cp input_data/"${SP}"/ncbi_dataset/data/*/cds_from_genomic.fna input_data/"${SP}"_cds.fna    # "cp" command copies 
+    cp input_data/"${SP}"/ncbi_dataset/data/*/protein.faa input_data/"${SP}"_protein.faa
+done < input_data/species.txt
+```
 
