@@ -13,3 +13,6 @@ Nomthandazo Nsingo
 | Nomthandazo Nsingo | Selection Analysis | Cat, I love kittens|
 | Ciara Briones| ciarabriones| Blast Validation | Cats, I have two cats myself|
 | Jason Looney | JTlooney92 | Enrichment Analysis| Wolf, I was a part of the wolfpack at NC State|
+
+
+This is a test to check if Merge worked
