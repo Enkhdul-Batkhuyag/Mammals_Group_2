@@ -33,9 +33,12 @@ ls -R input_data/Homo_sapiens
 
 # Loop do to above 
 while read -r Species
-    do SP=$(echo $Species | sed 's/ /_/g')
-    datasets download genome taxon "${Species}" --reference --assembly-source RefSeq --include cds,protein --filename input_data/"${spec}".zip
-    unzip input_data/${SP}.zip -d input_data/${SP}
-    ls -R input_data/${SP}
+    do 
+    SP=${Species// /_}
+    datasets download genome taxon "${Species}" --reference --assembly-source RefSeq --include cds,protein --filename input_data/"${SP}".zip
+    unzip input_data/"${SP}".zip -d input_data/"${SP}"
+    ls -R input_data/"${SP}"
+    cp input_data/"${SP}"/ncbi_dataset/data/*/cds_from_genomic.fna input_data/"${SP}"_cds.fna
+    cp input_data/"${SP}"/ncbi_dataset/data/*/protein.faa input_data/"${SP}"_protein.faa
 done < analysis/species.txt
 
