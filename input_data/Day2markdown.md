@@ -26,7 +26,8 @@ To open the file:
 cat species.txt
 wc -l species.txt
 ```
-
+The command below allows us to test the script before we can run it. 
+bash -n yourscript.sh
 To save changes in the server:
 ```bash
 Git pull (to download the latest changes from GitHub into local project)
@@ -65,3 +66,8 @@ while read -r Species || [[ -n "$Species" ]]
 done < input_data/species.txt
 ```
 
+The command below allows us to test the script before we run it
+``` bash
+
+bash -n yourscript.sh
+```
