@@ -51,7 +51,17 @@ Inside `input_data`, create a file named `species.txt` write down **ONLY** the s
 
 <br>
 
-### 3. Downloading file
-
-
+### 3. Downloading file from the NCBI dataset
+Use this loop to download multiple files.
+```
+while read -r Species || [[ -n "$Species" ]]
+    do 
+    SP="${Species// /_}"
+    datasets download genome taxon "${Species}" --reference --assembly-source RefSeq --include cds,protein --filename input_data/"${SP}".zip
+    unzip -o input_data/"${SP}".zip -d input_data/"${SP}"
+    echo "Downloading ${Species}..." 
+    cp input_data/"${SP}"/ncbi_dataset/data/*/cds_from_genomic.fna input_data/"${SP}"_cds.fna    # "cp" command copies 
+    cp input_data/"${SP}"/ncbi_dataset/data/*/protein.faa input_data/"${SP}"_protein.faa
+done < input_data/species.txt
+```
 
