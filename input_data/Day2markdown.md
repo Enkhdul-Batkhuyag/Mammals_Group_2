@@ -12,10 +12,10 @@
 
 <br>
 
-### 1.
+### 1. Creating Directories
 Create the `input_data`, `analysis` and `output_data` directories under `Mammals_Group2` subdirectory in `genomics_project` main directory
 
-### 2.
+### 2. Creating .txt File
 
 Under `input_data` directory, create a file called `species.txt`
 
@@ -51,7 +51,7 @@ Inside `input_data`, create a file named `species.txt` write down **ONLY** the s
 
 <br>
 
-
+### 3. Downloading file
 
 
 
