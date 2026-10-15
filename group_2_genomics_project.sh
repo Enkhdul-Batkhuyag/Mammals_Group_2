@@ -30,3 +30,12 @@ datasets download genome taxon "Homo sapiens" --reference --assembly-source RefS
 
 unzip input_data/Homo_sapiens.zip -d input_data/Homo_sapiens
 ls -R input_data/Homo_sapiens
+
+# Loop do to above 
+while read -r Species
+    do SP=$(echo $Species | sed 's/ /_/g')
+    datasets download genome taxon "${Species}" --reference --assembly-source RefSeq --include cds,protein --filename input_data/"${spec}".zip
+    unzip input_data/${SP}.zip -d input_data/${SP}
+    ls -R input_data/${SP}
+done < analysis/species.txt
+
