@@ -12,6 +12,29 @@
 
 <br>
 
+### 1.
+Create the `input_data`, `analysis` and `output_data` directories under `Mammals_Group2` subdirectory in `genomics_project` main directory
+
+### 2.
+
+Under `input_data` directory, create a file called `species.txt`
+
+Create a table with species Class, Species and Common name (see below)
+
+To open the file:
+```bash
+cat species.txt
+wc -l species.txt
+```
+
+To save changes in the server:
+```
+Git pull (to download the latest changes from GitHub into local project)
+Git add "file_name"
+Git commit
+Git push origin main
+```
+
 ### Our species
 
 Inside `input_data`, create a file named `species.txt` write down **ONLY** the scientific name per line:
@@ -28,20 +51,7 @@ Inside `input_data`, create a file named `species.txt` write down **ONLY** the s
 
 <br>
 
-### 
 
 
-
-
-#Steps 1 and 2
-#Created the input_data,analysis and output_data directories under Mammals_Group2 subdirectory in genomics_project main directory
-#Under input_data directory, we created a file called species.txt
-#Created table 1 with species Class, Species and Common name
-
-#Opened the file using the cat command
-#Git pull (Used this so as to download the latest changes from GitHub into local project)
-#Git commit
-#Git push
-#git push
 
 
