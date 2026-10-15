@@ -26,19 +26,19 @@ echo "# Output Data: Final results: tables, files you will report." > output_dat
 # Remove input_data from gitignore file
 nano .gitignore
 # Script to download CDS and proteins
-datasets download genome taxon "Homo sapiens" --reference --assembly-source RefSeq --include cds,protein --filename input_data/Homo_sapiens.zip
+#datasets download genome taxon "Homo sapiens" --reference --assembly-source RefSeq --include cds,protein --filename input_data/Homo_sapiens.zip
 
-unzip input_data/Homo_sapiens.zip -d input_data/Homo_sapiens
-ls -R input_data/Homo_sapiens
+#unzip input_data/Homo_sapiens.zip -d input_data/Homo_sapiens
+#ls -R input_data/Homo_sapiens
 
 # Loop do to above 
-while read -r Species
+while read -r Species || [[ -n "$Species" ]]
     do 
-    SP=${Species// /_}
+    SP="${Species// /_}"
     datasets download genome taxon "${Species}" --reference --assembly-source RefSeq --include cds,protein --filename input_data/"${SP}".zip
-    unzip input_data/"${SP}".zip -d input_data/"${SP}"
-    ls -R input_data/"${SP}"
-    cp input_data/"${SP}"/ncbi_dataset/data/*/cds_from_genomic.fna input_data/"${SP}"_cds.fna
+    unzip -o input_data/"${SP}".zip -d input_data/"${SP}"
+    echo "Downloading ${Species}..." 
+    cp input_data/"${SP}"/ncbi_dataset/data/*/cds_from_genomic.fna input_data/"${SP}"_cds.fna    # "cp" command copies 
     cp input_data/"${SP}"/ncbi_dataset/data/*/protein.faa input_data/"${SP}"_protein.faa
-done < analysis/species.txt
+done < input_data/species.txt
 
