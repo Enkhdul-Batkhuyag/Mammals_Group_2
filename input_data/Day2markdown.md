@@ -52,7 +52,13 @@ Inside `input_data`, create a file named `species.txt` write down **ONLY** the s
 <br>
 
 ### 3. Downloading file from the NCBI dataset
-Use this loop to download multiple files of the species listed on the species.txt file.
+Use this loop to:
+ - Download multiple files of the species listed on the species.txt file.
+ - Unzip the files
+ :warning: use `unzip`  instead of `gunzip`! always look at the file extensions to choose if you should use `gunzip` or `unzip`:
+`gunzip` is used to decompress .gz (gzip) files, while `unzip` is used to extract .zip archives.
+ - copy the genomic (.fna) and protein (.faa) files 
+
 ```bash
 while read -r Species || [[ -n "$Species" ]]
     do 
