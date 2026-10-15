@@ -52,7 +52,7 @@ Inside `input_data`, create a file named `species.txt` write down **ONLY** the s
 <br>
 
 ### 3. Downloading file from the NCBI dataset
-Use this loop to download multiple files.
+Use this loop to download multiple files of the species listed on the species.txt file.
 ```bash
 while read -r Species || [[ -n "$Species" ]]
     do 
