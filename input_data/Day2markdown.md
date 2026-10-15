@@ -28,7 +28,7 @@ wc -l species.txt
 ```
 
 To save changes in the server:
-```
+```bash
 Git pull (to download the latest changes from GitHub into local project)
 Git add "file_name"
 Git commit
@@ -53,7 +53,7 @@ Inside `input_data`, create a file named `species.txt` write down **ONLY** the s
 
 ### 3. Downloading file from the NCBI dataset
 Use this loop to download multiple files.
-```
+```bash
 while read -r Species || [[ -n "$Species" ]]
     do 
     SP="${Species// /_}"
