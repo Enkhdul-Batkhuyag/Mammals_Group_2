@@ -65,9 +65,15 @@ while read -r Species || [[ -n "$Species" ]]
     cp input_data/"${SP}"/ncbi_dataset/data/*/protein.faa input_data/"${SP}"_protein.faa
 done < input_data/species.txt
 ```
-
 The command below allows us to test the script before we run it
 ``` bash
 
 bash -n yourscript.sh
 ```
+
+#Explaining  the logic of the workflow we  followed  to add the species name to `cds_from_genomic.fna` and `protein.faa`.
+1After downloading and extracting the genome data for each species, the workflow copied the CDS and protein sequence files into the main input_data directory and renamed them using the species name.
+2The variable SP replaced  spaces in the species name with underscores. For example, Homo sapiens became Homo_sapiens. This made it possible to use the species name as a consistent filename prefix
+3The cp command meant copy
+4Adding the species name to each filename prevented files from different species from having identical names. This made the sequence files easier to identify and organize for downstream bioinformatics analyses
+5The process was repeated for every species listed in analysis/species.txt, producing a separate, clearly named CDS file and protein file for each species. 
