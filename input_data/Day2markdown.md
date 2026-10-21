@@ -1,4 +1,4 @@
-# Genome Project: Mammal (Group 2) 
+# Genome Project: Mammals (Group 2) 
 
 
 
@@ -21,19 +21,7 @@ Under `input_data` directory, create a file called `species.txt`
 
 Create a table with species Class, Species and Common name (see below)
 
-To open the file:
-```bash
-cat species.txt
-wc -l species.txt
-```
 
-To save changes in the server:
-```bash
-Git pull (to download the latest changes from GitHub into local project)
-Git add "file_name"
-Git commit
-Git push origin main
-```
 
 ### Our species
 
@@ -50,6 +38,20 @@ Inside `input_data`, create a file named `species.txt` write down **ONLY** the s
 
 
 <br>
+
+To open the file:
+```bash
+cat species.txt
+wc -l species.txt
+```
+
+To save changes in the server:
+```bash
+Git pull (to download the latest changes from GitHub into local project)
+Git add "file_name"
+Git commit
+Git push origin main
+```
 
 ### 3. Downloading file from the NCBI dataset
 Use this loop to:
