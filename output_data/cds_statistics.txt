@@ -1,0 +1,17 @@
+file	format	type	num_seqs	sum_len	min_len	avg_len	max_len
+input_data/Alligator_mississippiensis_cds.fna	FASTA	DNA	48217	100115535	96	2076.4	104151
+input_data/Anas_platyrhynchos_cds.fna	FASTA	DNA	53105	123970128	96	2334.4	105759
+input_data/Anolis_carolinensis_cds.fna	FASTA	DNA	47477	104985948	96	2211.3	100749
+input_data/Bos_taurus_cds.fna	FASTA	DNA	64900	133203668	87	2052.4	106266
+input_data/Bufo_bufo_cds.fna	FASTA	DNA	38156	81652685	96	2140.0	101790
+input_data/Chrysemys_picta_cds.fna	FASTA	DNA	85103	185644893	96	2181.4	113307
+input_data/Danio_rerio_cds.fna	FASTA	DNA	94111	216615131	33	2301.7	95364
+input_data/Gallus_gallus_cds.fna	FASTA	DNA	68754	151270192	96	2200.2	106392
+input_data/Homo_sapiens_cds.fna	FASTA	DNA	146337	298877873	8	2042.4	107976
+input_data/Mus_musculus_cds.fna	FASTA	DNA	98005	199844443	9	2039.1	106392
+input_data/Oryzias_latipes_cds.fna	FASTA	DNA	62289	156991137	96	2520.4	83748
+input_data/Rana_temporaria_cds.fna	FASTA	DNA	42090	89362325	96	2123.1	111681
+input_data/Taeniopygia_guttata_cds.fna	FASTA	DNA	47641	112134734	96	2353.7	105687
+input_data/Takifugu_rubripes_cds.fna	FASTA	DNA	46842	104204274	96	2224.6	95370
+input_data/Xenopus_tropicalis_cds.fna	FASTA	DNA	44634	96149612	96	2154.2	100485
+input_data/_cds.fna	FASTA	DNA	146337	298877873	8	2042.4	107976

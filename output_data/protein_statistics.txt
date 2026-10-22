@@ -1,0 +1,17 @@
+file	format	type	num_seqs	sum_len	min_len	avg_len	max_len
+input_data/Alligator_mississippiensis_protein.faa	FASTA	Protein	48040	33294347	31	693.1	34716
+input_data/Anas_platyrhynchos_protein.faa	FASTA	Protein	53083	41266546	31	777.4	35252
+input_data/Anolis_carolinensis_protein.faa	FASTA	Protein	47443	34965757	31	737.0	33582
+input_data/Bos_taurus_protein.faa	FASTA	Protein	64745	44315024	28	684.5	35421
+input_data/Bufo_bufo_protein.faa	FASTA	Protein	38109	27172533	31	713.0	33929
+input_data/Chrysemys_picta_protein.faa	FASTA	Protein	85016	61780239	31	726.7	37768
+input_data/Danio_rerio_protein.faa	FASTA	Protein	94068	72110901	25	766.6	31787
+input_data/Gallus_gallus_protein.faa	FASTA	Protein	68683	50355184	31	733.2	35463
+input_data/Homo_sapiens_protein.faa	FASTA	Protein	136807	94737518	12	692.5	35991
+input_data/Mus_musculus_protein.faa	FASTA	Protein	97339	66453054	25	682.7	35463
+input_data/Oryzias_latipes_protein.faa	FASTA	Protein	62241	52260064	31	839.6	27915
+input_data/Rana_temporaria_protein.faa	FASTA	Protein	41969	29764708	31	709.2	37231
+input_data/Taeniopygia_guttata_protein.faa	FASTA	Protein	47631	37328594	31	783.7	35228
+input_data/Takifugu_rubripes_protein.faa	FASTA	Protein	46771	34678226	31	741.4	31789
+input_data/Xenopus_tropicalis_protein.faa	FASTA	Protein	44556	32002685	31	718.3	33494
+input_data/_protein.faa	FASTA	Protein	136807	94737518	12	692.5	35991
