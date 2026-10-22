@@ -37,7 +37,7 @@ Git push origin main
 ```
 
 
-### Our species
+### Our 15 species
 
 Inside `input_data`, create a file named `species.txt` write down **ONLY** the scientific name per line:
 (You can do this either with `nano` or with your VS_code mounted in Tule).
@@ -49,6 +49,18 @@ Inside `input_data`, create a file named `species.txt` write down **ONLY** the s
 | Mammals | *Homo sapiens* | Human |
 | | *Mus musculus* | Mouse |
 | | *Bos taurus* | Cow |
+| Birds | *Gallus gallus* | Chicken |
+| | *Taeniopygia guttata* | Zebra finch |
+| | *Anas platyrhynchos* | Mallard duck |
+| Reptiles | *Anolis carolinensis* | Green anole lizard |
+| | *Alligator mississippiensis* | American alligator |
+| | *Chrysemys picta* | Painted turtle |
+| Amphibians | *Xenopus tropicalis* | Western clawed frog |
+| | *Rana temporaria* | Common frog |
+| | *Bufo bufo* | Common toad |
+| Fishes | *Danio rerio* | Zebrafish |
+| | *Oryzias latipes* | Medaka |
+| | *Takifugu rubripes* | Pufferfish |
 
 
 <br>
