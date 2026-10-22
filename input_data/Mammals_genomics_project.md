@@ -59,7 +59,7 @@ Inside `input_data`, create a file named `species.txt` write down **ONLY** the s
 | | *Rana temporaria* | Common frog | GCF_905171775.1 |
 | | *Bufo bufo* | Common toad | GCF_905171765.1 |
 | Fishes | *Danio rerio* | Zebrafish | GCF_052040795.2 |
-| | *Oryzias latipes* | Medaka | 	Oryzias latipes	Olatipes_Hd-rR_3.1	23581
+| | *Oryzias latipes* | Medaka | 	Oryzias latipes | GCF_053564925.1 |
  |
 | | *Takifugu rubripes* | Pufferfish | GCF_901000725.3 |
 
