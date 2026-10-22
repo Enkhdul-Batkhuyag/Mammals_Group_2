@@ -45,7 +45,7 @@ Inside `input_data`, create a file named `species.txt` write down **ONLY** the s
 
 
 | Class | Species | Common name | Accession Number |
-| --- | --- | --- |
+| --- | --- | --- | --- |
 | Mammals | *Homo sapiens* | Human | GCF_000001405.40 |
 | | *Mus musculus* | Mouse | GCF_000001635.27 |
 | | *Bos taurus* | Cow | GCF_002263795.3 |
