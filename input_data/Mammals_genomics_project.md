@@ -125,7 +125,106 @@ seqkit stats [OPTIONS] FILE.
 (ii)FILE is the input FASTA or FASTQ sequence file.
 
 
- Step-by-step tutorial
-(i)Prepared the output_data directory
-(ii)Calculated the statistics of all protein files
+## Step-by-Step Tutorial: Generating Genome Statistics with SeqKit
+
+### 1. Combine the genome assembly reports
+
+First, combine the `assembly_data_report.jsonl` files from the genome directories into one file in `output_data`.
+
+```bash
+cat input_data/*/ncbi_dataset/data/assembly_data_report.jsonl > output_data/all_assembly_reports.jsonl
+```
+
+The `cat` command combines the files, while `>` saves the combined contents into `all_assembly_reports.jsonl`.
+
+### 2. Create a genome summary table
+
+Use `dataformat` to extract the genome accession, organism name, assembly name, and number of protein-coding genes.
+
+```bash
+dataformat tsv genome \
+    --inputfile output_data/all_assembly_reports.jsonl \
+    --fields accession,organism-name,assminfo-name,annotinfo-featcount-gene-protein-coding \
+    > output_data/genomes_summary.tsv
+```
+
+This produces a tab-separated table called `genomes_summary.tsv`.
+
+### 3. Understand the `seqkit stats` command
+
+SeqKit is a bioinformatics toolkit used to analyze biological sequence files. The `seqkit stats` command calculates basic statistics for FASTA or FASTQ sequence files, including the number of sequences and their lengths.
+
+**Basic syntax:**
+
+```bash
+seqkit stats [OPTIONS] FILE
+```
+
+- `seqkit stats` calculates sequence statistics.
+- `-T` formats the output as a tab-separated table.
+- `FILE` is the input FASTA or FASTQ file.
+- The output includes the file name, format, sequence type, number of sequences, total sequence length, minimum length, average length, and maximum length.
+
+For example:
+
+```bash
+seqkit stats -T input_data/Homo_sapiens_protein.faa
+```
+
+This calculates statistics for the human protein sequence file.
+
+### 4. Generate statistics for all protein files
+
+First, save the column headers from the human protein file into `protein_statistics.txt`.
+
+```bash
+seqkit stats -T input_data/Homo_sapiens_protein.faa | head -n 1 > output_data/protein_statistics.txt
+```
+
+Next, use a loop to calculate statistics for every protein FASTA file:
+
+```bash
+for FILE in input_data/*_protein.faa; do
+    seqkit stats -T "${FILE}" | tail -n +2 >> output_data/protein_statistics.txt
+done
+```
+
+**How the loop works:**
+
+1. `for FILE in input_data/*_protein.faa` finds each file whose name ends in `_protein.faa`.
+2. `seqkit stats -T "${FILE}"` calculates statistics for the current file.
+3. `tail -n +2` skips the header row so the column headings are not repeated.
+4. `>>` appends each file's statistics to `protein_statistics.txt`.
+
+The final file contains one header row followed by the statistics for all the protein files.
+
+### 5. Generate statistics for all CDS files
+
+CDS stands for *coding DNA sequence*. Repeat the same process for the CDS FASTA files.
+
+First, create the header:
+
+```bash
+seqkit stats -T input_data/Homo_sapiens_cds.fna | head -n 1 > output_data/cds_statistics.txt
+```
+
+Then calculate and append the statistics for every CDS file:
+
+```bash
+for FILE in input_data/*_cds.fna; do
+    seqkit stats -T "${FILE}" | tail -n +2 >> output_data/cds_statistics.txt
+done
+```
+
+This creates `cds_statistics.txt`, containing the statistics for all CDS files in one table.
+
+### 6. Check the output files
+
+Use the following commands to inspect the results:
+
+```bash
+head output_data/protein_statistics.txt
+head output_data/cds_statistics.txt
+head output_data/genomes_summary.tsv
+```
 
