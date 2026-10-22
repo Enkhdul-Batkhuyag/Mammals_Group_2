@@ -7,7 +7,7 @@
 # Authors:
 #   - Enkhdul Batkhuyag
 #   - Ciara Briones 
-#   - Nomthandanzo 
+#   - Nomthandanzo Nsingo
 #   - Jason Looney
 #   - Amber Wright
 # Version 1.0 Nov 2023
