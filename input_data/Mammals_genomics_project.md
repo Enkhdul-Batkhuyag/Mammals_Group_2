@@ -126,3 +126,6 @@ seqkit stats [OPTIONS] FILE.
 
 
  Step-by-step tutorial
+(i)Prepared the output_data directory
+(ii)Calculated the statistics of all protein files
+
