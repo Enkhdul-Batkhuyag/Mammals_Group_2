@@ -113,3 +113,16 @@ bash -n yourscript.sh
 5The process was repeated for every species listed in analysis/species.txt, producing a separate, clearly named CDS file and protein file for each species. 
 
 ###.4 Checking which  genome  we used for each species?
+
+
+
+###.5 Calculating Sequence Statistics Using SeqKit
+We use Seqkit stat command  to summarise and make comparison between protein sequences and DNA sequences.
+#.Syntax of seqkit stats
+seqkit stats [OPTIONS] FILE.
+(i)The  seqkit stats runs the statistics command.
+(ii)[OPTIONS] specifies optional settings that control the output.
+(ii)FILE is the input FASTA or FASTQ sequence file.
+
+
+ Step-by-step tutorial
