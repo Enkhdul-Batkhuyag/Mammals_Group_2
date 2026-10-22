@@ -32,13 +32,14 @@ nano .gitignore
 #ls -R input_data/Homo_sapiens
 
 # Loop do to above 
-while read -r Species || [[ -n "$Species" ]]       # extra line after "||" makes sure we dont skip any species, "read" command will only run if there is a newline but if the "species.txt" file has no newline the loop will fail, so added a || gate to catch all species 
+while read -r Species || [[ -n "$Species" ]]
     do 
-    SP="${Species// /_}"                           # Replaces spaces in within the file with underscores
+    SP="${Species// /_}"
     datasets download genome taxon "${Species}" --reference --assembly-source RefSeq --include cds,protein --filename input_data/"${SP}".zip
-    unzip -o input_data/"${SP}".zip -d input_data/"${SP}"       # Loop to pull the relevent files from NCBI
-    echo "Downloading ${Species}..."                            # Short message to update progress on loop
-    cp input_data/"${SP}"/ncbi_dataset/data/*/cds_from_genomic.fna input_data/"${SP}"_cds.fna    # "cp" command copies the CDS and protein files and gives them species-specific name in input_data
-    cp input_data/"${SP}"/ncbi_dataset/data/*/protein.faa input_data/"${SP}"_protein.faa         # input_data/"${SP}"/ncbi_dataset/data/ is the folder we created with the unzip command with * to catch all. # "input_data/"${SP}"_cds.fna/protein.faa" adds the species name to each NCBI file 
+    unzip -o input_data/"${SP}".zip -d input_data/"${SP}"
+    echo "Downloading ${Species}..." 
+    cp input_data/"${SP}"/ncbi_dataset/data/*/cds_from_genomic.fna input_data/"${SP}"_cds.fna    # "cp" command copies 
+    cp input_data/"${SP}"/ncbi_dataset/data/*/protein.faa input_data/"${SP}"_protein.faa
 done < input_data/species.txt
-
+cat input_data/*/ncbi_dataset/data/assembly_data_report.jsonl > output_data/all_assembly_reports.jsonl
+dataformat tsv genome --inputfile output_data/all_assembly_reports.jsonl --fields accession,organism-name,assminfo-name,annotinfo-featcount-gene-protein-coding > output_data/genomes_summary.tsv
