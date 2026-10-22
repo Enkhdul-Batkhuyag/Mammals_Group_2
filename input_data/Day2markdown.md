@@ -110,3 +110,5 @@ bash -n yourscript.sh
 3The cp command meant copy
 4Adding the species name to each filename prevented files from different species from having identical names. This made the sequence files easier to identify and organize for downstream bioinformatics analyses
 5The process was repeated for every species listed in analysis/species.txt, producing a separate, clearly named CDS file and protein file for each species. 
+
+###.4 Checking which  genome  we used for each species?
