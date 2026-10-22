@@ -42,3 +42,21 @@ while read -r Species || [[ -n "$Species" ]]       # extra line after "||" makes
     cp input_data/"${SP}"/ncbi_dataset/data/*/protein.faa input_data/"${SP}"_protein.faa         # input_data/"${SP}"/ncbi_dataset/data/ is the folder we created with the unzip command with * to catch all. # "input_data/"${SP}"_cds.fna/protein.faa" adds the species name to each NCBI file 
 done < input_data/species.txt
 
+# Script to combine all .json into one file and make it readable table file using "dataformat"
+cat input_data/*/ncbi_dataset/data/assembly_data_report.jsonl > output_data/all_assembly_reports.jsonl     # saving into output directory as one combined file 
+# Takes the metadata from all 15 genomes, pull out the accession, species, assembly name and number of protein-coding genes for each, and save them as one table
+dataformat tsv genome --inputfile input_data/all_assembly_reports.jsonl --fields accession,organism-name,assminfo-name,annotinfo-featcount-gene-protein-coding > output_data/genomes_summary.tsv
+
+# Script to add headers for each column
+seqkit stats -T input_data/Homo_sapiens_protein.faa | head -n 1 > output_data/protein_statistics.txt
+# Loop to calculate the statistics with "seqkit" and "stats"
+# Loop through each species' protein file, calculate its statistics with seqkit stats, remove the repeated header (tail -n +2), and add the row to the same file (>>)
+for FILE in input_data/*_protein.faa; do
+    seqkit stats -T "${FILE}" | tail -n +2 >> output_data/protein_statistics.txt
+done
+
+# Same loop but for genomic data
+seqkit stats -T input_data/Homo_sapiens_cds.fna | head -n 1 > output_data/cds_statistics.txt
+for FILE in input_data/*_cds.fna; do
+    seqkit stats -T "${FILE}" | tail -n +2 >> output_data/cds_statistics.txt
+done
