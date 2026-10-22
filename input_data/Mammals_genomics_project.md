@@ -44,23 +44,24 @@ Inside `input_data`, create a file named `species.txt` write down **ONLY** the s
 
 
 
-| Class | Species | Common name |
+| Class | Species | Common name | Accession Number |
 | --- | --- | --- |
-| Mammals | *Homo sapiens* | Human |
-| | *Mus musculus* | Mouse |
-| | *Bos taurus* | Cow |
-| Birds | *Gallus gallus* | Chicken |
-| | *Taeniopygia guttata* | Zebra finch |
-| | *Anas platyrhynchos* | Mallard duck |
-| Reptiles | *Anolis carolinensis* | Green anole lizard |
-| | *Alligator mississippiensis* | American alligator |
-| | *Chrysemys picta* | Painted turtle |
-| Amphibians | *Xenopus tropicalis* | Western clawed frog |
-| | *Rana temporaria* | Common frog |
-| | *Bufo bufo* | Common toad |
-| Fishes | *Danio rerio* | Zebrafish |
-| | *Oryzias latipes* | Medaka |
-| | *Takifugu rubripes* | Pufferfish |
+| Mammals | *Homo sapiens* | Human | GCF_000001405.40 |
+| | *Mus musculus* | Mouse | GCF_000001635.27 |
+| | *Bos taurus* | Cow | GCF_002263795.3 |
+| Birds | *Gallus gallus* | Chicken | GCF_016699485.2 |
+| | *Taeniopygia guttata* | Zebra finch | GCF_048771995.1 |	
+| | *Anas platyrhynchos* | Mallard duck | GCF_047663525.1 |
+| Reptiles | *Anolis carolinensis* | Green anole lizard | GCF_035594765.1 |
+| | *Alligator mississippiensis* | American alligator | GCF_030867095.1 |
+| | *Chrysemys picta* | Painted turtle | GCF_011386835.1 |
+| Amphibians | *Xenopus tropicalis* | Western clawed frog | GCF_000004195.4 |
+| | *Rana temporaria* | Common frog | GCF_905171775.1 |
+| | *Bufo bufo* | Common toad | GCF_905171765.1 |
+| Fishes | *Danio rerio* | Zebrafish | GCF_052040795.2 |
+| | *Oryzias latipes* | Medaka | 	Oryzias latipes	Olatipes_Hd-rR_3.1	23581
+ |
+| | *Takifugu rubripes* | Pufferfish | GCF_901000725.3 |
 
 
 <br>
