@@ -21,21 +21,6 @@ Under `input_data` directory, create a file called `species.txt`
 
 Create a table with species Class, Species and Common name (see below)
 
-To open the file:
-```bash
-cat species.txt
-wc -l species.txt
-```
-The command below allows us to test the script before we can run it. 
-bash -n yourscript.sh
-To save changes in the server:
-```bash
-Git pull (to download the latest changes from GitHub into local project)
-Git add "file_name"
-Git commit
-Git push origin main
-```
-
 
 ### Our 15 species
 
@@ -60,7 +45,6 @@ Inside `input_data`, create a file named `species.txt` write down **ONLY** the s
 | | *Bufo bufo* | Common toad | GCF_905171765.1 |
 | Fishes | *Danio rerio* | Zebrafish | GCF_052040795.2 |
 | | *Oryzias latipes* | Medaka | GCF_053564925.1 |
- |
 | | *Takifugu rubripes* | Pufferfish | GCF_901000725.3 |
 
 
@@ -86,7 +70,7 @@ Use this loop to:
  - Unzip the files
  :warning: use `unzip`  instead of `gunzip`! always look at the file extensions to choose if you should use `gunzip` or `unzip`:
 `gunzip` is used to decompress .gz (gzip) files, while `unzip` is used to extract .zip archives.
- - copy the genomic (.fna) and protein (.faa) files 
+ - copy the genomic (.fna) and protein (.faa) files then save each file with the species name.
 
 ```bash
 while read -r Species || [[ -n "$Species" ]]
@@ -95,22 +79,63 @@ while read -r Species || [[ -n "$Species" ]]
     datasets download genome taxon "${Species}" --reference --assembly-source RefSeq --include cds,protein --filename input_data/"${SP}".zip
     unzip -o input_data/"${SP}".zip -d input_data/"${SP}"
     echo "Downloading ${Species}..." 
-    cp input_data/"${SP}"/ncbi_dataset/data/*/cds_from_genomic.fna input_data/"${SP}"_cds.fna    # "cp" command copies 
+    cp input_data/"${SP}"/ncbi_dataset/data/*/cds_from_genomic.fna input_data/"${SP}"_cds.fna 
     cp input_data/"${SP}"/ncbi_dataset/data/*/protein.faa input_data/"${SP}"_protein.faa
 done < input_data/species.txt
 ```
+
+1. After downloading and extracting the genome data for each species, the workflow copied the CDS and protein sequence files into the main input_data directory and renamed them using the species name.
+2. The variable SP replaced  spaces in the species name with underscores. For example, Homo sapiens became Homo_sapiens. This made it possible to use the species name as a consistent filename prefix
+3. The cp command meant copy
+4. Adding the species name to each filename prevented files from different species from having identical names. This made the sequence files easier to identify and organize for downstream bioinformatics analyses
+5. The process was repeated for every species listed in analysis/species.txt, producing a separate, clearly named CDS file and protein file for each species. 
+
 The command below allows us to test the script before we run it
 ``` bash
-
 bash -n yourscript.sh
 ```
 
-#Explaining  the logic of the workflow we  followed  to add the species name to `cds_from_genomic.fna` and `protein.faa`.
-1After downloading and extracting the genome data for each species, the workflow copied the CDS and protein sequence files into the main input_data directory and renamed them using the species name.
-2The variable SP replaced  spaces in the species name with underscores. For example, Homo sapiens became Homo_sapiens. This made it possible to use the species name as a consistent filename prefix
-3The cp command meant copy
-4Adding the species name to each filename prevented files from different species from having identical names. This made the sequence files easier to identify and organize for downstream bioinformatics analyses
-5The process was repeated for every species listed in analysis/species.txt, producing a separate, clearly named CDS file and protein file for each species. 
+<br>
+
+Combining all .json into one file and make it readable table file using "dataformat"
+```bash
+cat input_data/*/ncbi_dataset/data/assembly_data_report.jsonl > output_data/all_assembly_reports.jsonl
+```
+This saves one combined file into the `output` directory.
+
+Taking the metadata from all 15 genomes, pull out the accession, species, assembly name and number of protein-coding genes for each, and save them as one table.
+```bash
+dataformat tsv genome --inputfile output_data/all_assembly_reports.jsonl --fields accession,organism-name,assminfo-name,annotinfo-featcount-gene-protein-coding > output_data/genomes_summary.tsv
+```
+Adding headers for each column
+```bash
+seqkit stats -T input_data/Homo_sapiens_protein.faa | head -n 1 > output_data/protein_statistics.txt
+```
+
+### Calculating Sequence Statistics Using SeqKit
+We use Seqkit stat command  to summarise and make comparison between protein sequences and DNA sequences.
+
+Use this loop to go through each species' protein file, calculate its statistics with seqkit stats, remove the repeated header (tail -n +2), and add the row to the same file:
+```bash
+for FILE in input_data/*_protein.faa; do
+    seqkit stats -T "${FILE}" | tail -n +2 >> output_data/protein_statistics.txt
+done
+```
+
+Repeat for genomic data:
+```bash
+seqkit stats -T input_data/Homo_sapiens_cds.fna | head -n 1 > output_data/cds_statistics.txt
+for FILE in input_data/*_cds.fna; do
+    seqkit stats -T "${FILE}" | tail -n +2 >> output_data/cds_statistics.txt
+done
+```
+
+
+
+
+
+
+
 
 ###.4 Checking which  genome  we used for each species?
 
