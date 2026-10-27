@@ -314,6 +314,7 @@ Each codon consists of three nucleotides and generally specifies one amino acid.
 
 For every species in this dataset, the total CDS length is greater than the total protein length. This is expected because DNA sequences contain nucleotides, while proteins contain amino acids. The numerical values use different units and should not be compared as though they represent the same type of measurement.
 
+GENOME PROJECT3
 ### Purpose of Orthofinder
 OrthoFinder is a comparative genomics tool that compares genes across multiple species. Specifically looks at orthogroups, which are sets of genes that are decended from a single gene of the last common ancestor and orthologs, which are the same genes between species. 
 
@@ -329,3 +330,22 @@ because each amino acid is encoded by three nucleotides.
 
 Differences in sequence counts may reflect differences
 in genome annotations and transcript isoforms.
+
+1a. Set up our species codes
+| File name | Code |
+| --- | --- |
+| *Homo_sapiens* | homSap |
+| *Mus_musculus* | musMus |
+| *Bos_taurus* | bosTau |
+| *Gallus_gallus* | galGal |
+| *Taeniopygia_guttata* | taeGut |
+| *Anas_platyrhynchos* | anaPla |
+| *Anolis_carolinensis* | anoCar |
+| *Alligator_mississippiensis* | allMis |
+| *Chrysemys_picta* | chrPic |
+| *Xenopus_tropicalis* | xenTro |
+| *Rana_temporaria* | ranTem |
+| *Bufo_bufo* | bufBuf |
+| *Danio_rerio* | danRer |
+| *Oryzias_latipes* | oryLat |
+| *Takifugu_rubripes* | takRub |
