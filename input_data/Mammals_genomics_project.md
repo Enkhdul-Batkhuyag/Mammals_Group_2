@@ -318,3 +318,14 @@ For every species in this dataset, the total CDS length is greater than the tota
 OrthoFinder is a comparative genomics tool that compares genes across multiple species. Specifically looks at orthogroups, which are sets of genes that are decended from a single gene of the last common ancestor and orthologs, which are the same genes between species. 
 
 The input for OrthoFinder is a set of protein sequence files in FASTA format. The output are tables of related genes across species. 
+### Additional Analysis of Protein and CDS Statistics
+
+The SeqKit analysis was used to compare protein and
+coding DNA sequence (CDS) statistics across 15 species.
+
+The results indicate that CDS sequences are generally
+longer than their corresponding protein sequences
+because each amino acid is encoded by three nucleotides.
+
+Differences in sequence counts may reflect differences
+in genome annotations and transcript isoforms.
