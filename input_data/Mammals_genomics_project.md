@@ -313,3 +313,14 @@ The protein and CDS files show differences in the number of sequences and their 
 Each codon consists of three nucleotides and generally specifies one amino acid. Stop codons, annotation conventions, and the inclusion or exclusion of particular sequence records can affect the exact relationship between these lengths.
 
 For every species in this dataset, the total CDS length is greater than the total protein length. This is expected because DNA sequences contain nucleotides, while proteins contain amino acids. The numerical values use different units and should not be compared as though they represent the same type of measurement.
+### Additional Analysis of Protein and CDS Statistics
+
+The SeqKit analysis was used to compare protein and
+coding DNA sequence (CDS) statistics across 15 species.
+
+The results indicate that CDS sequences are generally
+longer than their corresponding protein sequences
+because each amino acid is encoded by three nucleotides.
+
+Differences in sequence counts may reflect differences
+in genome annotations and transcript isoforms.
