@@ -365,3 +365,6 @@ The code Displays the names or identifiers of sequences in a FASTA file without 
 >head
 >
 Displays the first 10 lines of a file by default.
+To organize the comparative genomics analysis, unique species codes were assigned to each of the 15 species included in the dataset. These abbreviated identifiers provide a standardized naming system that simplifies file management, sequence identification, and downstream bioinformatics analysis.
+
+Species codes are particularly useful when working with multiple genomic datasets because they allow each organism to be identified using a short, consistent label rather than its full scientific name.

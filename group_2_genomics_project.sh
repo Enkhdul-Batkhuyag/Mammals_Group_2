@@ -62,3 +62,45 @@ for FILE in input_data/*_cds.fna; do
 done
 
 
+# Script to clean up files and labelings
+# Removes psuedogenes and partial CDS, keeps longest isoform and renames sequence headers
+# Translates filtered CDS nucleotide seqs to protein sequences
+# Test specifically for Homo Sapiens files
+NAME="Homo_sapiens"
+CODE="homSap"
+
+### EXAMPLE
+# while read -r COL1 COL2
+    do
+        seqkit.....
+
+
+# "seqkit grep" searches sequences by ID, name or seq
+# "-n" matches against the full header not just the ID. 
+# "-r" treats the as a regular expression allowing partial matches
+# "-p" indicates the pattern to search for
+# "-v" inverts the match, keeping everything that does NOT match 
+seqkit grep -n -r -p "protein_id=" input_data/${NAME}_cds.fna \
+| seqkit grep -n -r -v -p "pseudo=true" -p "partial=" > analysis/${CODE}_complete.fna
+# First grep keeps records that have a protein ID
+# Second grep removes psuedogenes and partials, the "|" pipes the outputs of the first grep into the second grep
+# Needed two greps since the second grep line has the "-v" flag which will discard the nonmatches
+
+# Header of partial CDS
+seqkit grep -n -r -p "partial=" input_data/Homo_sapiens_cds.fna | seqkit seq -n | head -n 3
+# Headers of psuedogenes
+seqkit grep -n -r -p "pseudo=true" input_data/Homo_sapiens_cds.fna | seqkit seq -n | head -n 3
+# Headers with no protein IDs
+seqkit grep -n -r -v -p "proteins_id=" input_data/Homo_sapiens_cds.fna | seqkit seq -n | head -n 3
+# Script to count how many you removed from previous lines
+seqkit stats input_data/Homo_sapiens_cds.fna analysis/homSap_complete.fna # Then subtract the two values to get what was removed (i.e. partials, pseudogenes and no protein IDs)
+# Test to see if above scripts worked
+grep -c "pseudo=true" analysis/homSap_complete.fna
+grep -c "partial=" analysis/homSap_complete.fna
+
+# Loop to do above for all species within species.txt
+
+
+
+
+
