@@ -313,3 +313,8 @@ The protein and CDS files show differences in the number of sequences and their 
 Each codon consists of three nucleotides and generally specifies one amino acid. Stop codons, annotation conventions, and the inclusion or exclusion of particular sequence records can affect the exact relationship between these lengths.
 
 For every species in this dataset, the total CDS length is greater than the total protein length. This is expected because DNA sequences contain nucleotides, while proteins contain amino acids. The numerical values use different units and should not be compared as though they represent the same type of measurement.
+
+### Purpose of Orthofinder
+OrthoFinder is a comparative genomics tool that compares genes across multiple species. Specifically looks at orthogroups, which are sets of genes that are decended from a single gene of the last common ancestor and orthologs, which are the same genes between species. 
+
+The input for OrthoFinder is a set of protein sequence files in FASTA format. The output are tables of related genes across species. 
