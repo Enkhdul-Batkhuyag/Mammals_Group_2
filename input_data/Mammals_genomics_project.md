@@ -349,3 +349,19 @@ in genome annotations and transcript isoforms.
 | *Danio_rerio* | danRer |
 | *Oryzias_latipes* | oryLat |
 | *Takifugu_rubripes* | takRub |
+
+### Understanding codes first
+>```bash
+>seqkit stats NAMEOFYOURFILE
+>   
+The code above give  statistical summary of your sequence file.
+
+>```bash
+>seqkit seq -n NAMEOFYOURFILE
+>
+The code Displays the names or identifiers of sequences in a FASTA file without displaying the actual DNA or protein sequences.
+
+>```bash
+>head
+>
+Displays the first 10 lines of a file by default.
