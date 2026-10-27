@@ -152,7 +152,7 @@ seqkit stats [OPTIONS] FILE.
 
 ## Step-by-Step Tutorial: Generating Genome Statistics with SeqKit
 
-### 1. Combine the genome assembly reports
+### (i). Combine the genome assembly reports
 
 First, combine the `assembly_data_report.jsonl` files from the genome directories into one file in `output_data`.
 
@@ -162,7 +162,7 @@ cat input_data/*/ncbi_dataset/data/assembly_data_report.jsonl > output_data/all_
 
 The `cat` command combines the files, while `>` saves the combined contents into `all_assembly_reports.jsonl`.
 
-### 2. Create a genome summary table
+### (ii). Create a genome summary table
 
 Use `dataformat` to extract the genome accession, organism name, assembly name, and number of protein-coding genes.
 
@@ -175,7 +175,7 @@ dataformat tsv genome \
 
 This produces a tab-separated table called `genomes_summary.tsv`.
 
-### 3. Understand the `seqkit stats` command
+### (iii). Understand the `seqkit stats` command
 
 SeqKit is a bioinformatics toolkit used to analyze biological sequence files. The `seqkit stats` command calculates basic statistics for FASTA or FASTQ sequence files, including the number of sequences and their lengths.
 
@@ -198,7 +198,7 @@ seqkit stats -T input_data/Homo_sapiens_protein.faa
 
 This calculates statistics for the human protein sequence file.
 
-### 4. Generate statistics for all protein files
+### (iv). Generate statistics for all protein files
 
 First, save the column headers from the human protein file into `protein_statistics.txt`.
 
@@ -223,7 +223,7 @@ done
 
 The final file contains one header row followed by the statistics for all the protein files.
 
-### 5. Generate statistics for all CDS files
+### (v). Generate statistics for all CDS files
 
 CDS stands for *coding DNA sequence*. Repeat the same process for the CDS FASTA files.
 
@@ -243,7 +243,7 @@ done
 
 This creates `cds_statistics.txt`, containing the statistics for all CDS files in one table.
 
-### 6. Check the output files
+### (vi). Check the output files
 
 Use the following commands to inspect the results:
 
@@ -253,3 +253,63 @@ head output_data/cds_statistics.txt
 head output_data/genomes_summary.tsv
 ```
 
+### 5. Get the statistics for each protein and cds file
+
+
+Table 2. Sequence statistics for protein and CDS files
+
+A. Protein sequence statistics
+
+| Species | Number of sequences | Total length (aa) | Minimum length (aa) | Average length (aa) | Maximum length (aa) |
+| --- | --- | --- | --- | --- | --- |
+| Alligator mississippiensis | 48,040 | 33,294,347 | 31 | 693.1 | 34,716 |
+| Anas platyrhynchos | 53,083 | 41,266,546 | 31 | 777.4 | 35,252 |
+| Anolis carolinensis | 47,443 | 34,965,757 | 31 | 737.0 | 33,582 |
+| Bos taurus | 64,745 | 44,315,024 | 28 | 684.5 | 35,421 |
+| Bufo bufo | 38,109 | 27,172,533 | 31 | 713.0 | 33,929 |
+| Chrysemys picta | 85,016 | 61,780,239 | 31 | 726.7 | 37,768 |
+| Danio rerio | 94,068 | 72,110,901 | 25 | 766.6 | 31,787 |
+| Gallus gallus | 68,683 | 50,355,184 | 31 | 733.2 | 35,463 |
+| Homo sapiens | 136,807 | 94,737,518 | 12 | 692.5 | 35,991 |
+| Mus musculus | 97,339 | 66,453,054 | 25 | 682.7 | 35,463 |
+| Oryzias latipes | 62,241 | 52,260,064 | 31 | 839.6 | 27,915 |
+| Rana temporaria | 41,969 | 29,764,708 | 31 | 709.2 | 37,231 |
+| Taeniopygia guttata | 47,631 | 37,328,594 | 31 | 783.7 | 35,228 |
+| Takifugu rubripes | 46,771 | 34,678,226 | 31 | 741.4 | 31,789 |
+| Xenopus tropicalis | 44,556 | 32,002,685 | 31 | 718.3 | 33,494 |
+
+### B. Coding DNA sequence (CDS) statistics
+
+| Species | Number of sequences | Total length (nt) | Minimum length (nt) | Average length (nt) | Maximum length (nt) |
+| --- | --- | --- | --- | --- | --- |
+| Alligator mississippiensis | 48,217 | 100,115,535 | 96 | 2,076.4 | 104,151 |
+| Anas platyrhynchos | 53,105 | 123,970,128 | 96 | 2,334.4 | 105,759 |
+| Anolis carolinensis | 47,477 | 104,985,948 | 96 | 2,211.3 | 100,749 |
+| Bos taurus | 64,900 | 133,203,668 | 87 | 2,052.4 | 106,266 |
+| Bufo bufo | 38,156 | 81,652,685 | 96 | 2,140.0 | 101,790 |
+| Chrysemys picta | 85,103 | 185,644,893 | 96 | 2,181.4 | 113,307 |
+| Danio rerio | 94,111 | 216,615,131 | 33 | 2,301.7 | 95,364 |
+| Gallus gallus | 68,754 | 151,270,192 | 96 | 2,200.2 | 106,392 |
+| Homo sapiens | 146,337 | 298,877,873 | 8 | 2,042.4 | 107,976 |
+| Mus musculus | 98,005 | 199,844,443 | 9 | 2,039.1 | 106,392 |
+| Oryzias latipes | 62,289 | 156,991,137 | 96 | 2,520.4 | 83,748 |
+| Rana temporaria | 42,090 | 89,362,325 | 96 | 2,123.1 | 111,681 |
+| Taeniopygia guttata | 47,641 | 112,134,734 | 96 | 2,353.7 | 105,687 |
+| Takifugu rubripes | 46,842 | 104,204,274 | 96 | 2,224.6 | 95,370 |
+| Xenopus tropicalis | 44,634 | 96,149,612 | 96 | 2,154.2 | 100,485 |
+
+Column	Meaning
+
+num_seqs	The total number of sequences in the file.
+sum_len	The combined length of all sequences in the file.
+min_len	The length of the shortest sequence.
+avg_len	The average length of the sequences.
+max_len	The length of the longest sequence.
+
+### Comparison of protein and CDS sequence statistics
+
+The protein and CDS files show differences in the number of sequences and their sequence  because CDS files contain coding DNA sequences, whereas protein files contain the amino acid sequences translated from coding DNA.
+
+Each codon consists of three nucleotides and generally specifies one amino acid. Stop codons, annotation conventions, and the inclusion or exclusion of particular sequence records can affect the exact relationship between these lengths.
+
+For every species in this dataset, the total CDS length is greater than the total protein length. This is expected because DNA sequences contain nucleotides, while proteins contain amino acids. The numerical values use different units and should not be compared as though they represent the same type of measurement.
