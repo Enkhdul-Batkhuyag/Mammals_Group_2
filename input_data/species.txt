@@ -1,15 +1,15 @@
-Homo_sapiens
-Mus_musculus
-Bos_taurus
-Gallus_gallus
-Taeniopygia_guttata
-Anas_platyrhynchos
-Anolis_carolinensis
-Alligator_mississippiensis
-Chrysemys_picta
-Xenopus_tropicalis
-Rana_temporaria
-Bufo_bufo
-Danio_rerio
-Oryzias_latipes
-Takifugu_rubripes
+Homo_sapiens homSap
+Mus_musculus musMus
+Bos_taurus   bosTau
+Gallus_gallus galGal
+Taeniopygia_guttata taeGut
+Anas_platyrhynchos anaPla
+Anolis_carolinensis anoCar
+Alligator_mississippiensis allMis
+Chrysemys_picta chrPic
+Xenopus_tropicalis xenTro
+Rana_temporaria ranTem
+Bufo_bufo bufBuf
+Danio_rerio danRer
+Oryzias_latipes oryLat
+Takifugu_rubripes takRub
