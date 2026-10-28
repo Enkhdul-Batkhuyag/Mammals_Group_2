@@ -69,12 +69,6 @@ done
 NAME="Homo_sapiens"
 CODE="homSap"
 
-### EXAMPLE
-# while read -r COL1 COL2
-    do
-        seqkit.....
-
-
 # "seqkit grep" searches sequences by ID, name or seq
 # "-n" matches against the full header not just the ID. 
 # "-r" treats the as a regular expression allowing partial matches
@@ -99,7 +93,12 @@ grep -c "pseudo=true" analysis/homSap_complete.fna
 grep -c "partial=" analysis/homSap_complete.fna
 
 # Loop to do above for all species within species.txt
+while read -r NAME CODE do;
+    seqkit grep -n -r -p "protein_id=" input_data/${NAME}_cds.fna \
+        | seqkit grep -n -r -v -p "pseudo=true" -p "partial=" > analysis/${CODE}_complete.fna
+done < species.txt
 
+seqkit stats analysis/*_complete.fna
 
 
 
