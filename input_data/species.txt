@@ -1,15 +1,15 @@
-Homo sapiens
-Mus musculus
-Bos taurus
-Gallus gallus
-Taeniopygia guttata
-Anas platyrhynchos
-Anolis carolinensis
-Alligator mississippiensis
-Chrysemys picta
-Xenopus tropicalis
-Rana temporaria
-Bufo bufo
-Danio rerio
-Oryzias latipes
-Takifugu rubripes
+Homo_sapiens
+Mus_musculus
+Bos_taurus
+Gallus_gallus
+Taeniopygia_guttata
+Anas_platyrhynchos
+Anolis_carolinensis
+Alligator_mississippiensis
+Chrysemys_picta
+Xenopus_tropicalis
+Rana_temporaria
+Bufo_bufo
+Danio_rerio
+Oryzias_latipes
+Takifugu_rubripes
