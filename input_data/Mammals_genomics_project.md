@@ -12,10 +12,10 @@
 
 <br>
 
-### 1. Creating Directories
+### Creating Directories
 Create the `input_data`, `analysis` and `output_data` directories under `Mammals_Group2` subdirectory in `genomics_project` main directory
 
-### 2. Creating .txt File
+### Creating .txt File
 
 Under `input_data` directory, create a file called `species.txt`
 
@@ -64,7 +64,7 @@ Git commit
 Git push origin main
 ```
 
-### 3. Downloading file from the NCBI dataset
+### Downloading file from the NCBI dataset
 Use this loop to:
  - Download multiple files of the species listed on the species.txt file.
  - Unzip the files
@@ -113,7 +113,7 @@ seqkit stats -T input_data/Homo_sapiens_protein.faa | head -n 1 > output_data/pr
 ```
 
 ### Calculating Sequence Statistics Using SeqKit
-We use Seqkit stat command  to summarise and make comparison between protein sequences and DNA sequences.
+We use Seqkit stat command to summarise and make comparison between protein sequences and DNA sequences.
 
 Use this loop to go through each species' protein file, calculate its statistics with seqkit stats, remove the repeated header (tail -n +2), and add the row to the same file:
 ```bash
@@ -129,25 +129,6 @@ for FILE in input_data/*_cds.fna; do
     seqkit stats -T "${FILE}" | tail -n +2 >> output_data/cds_statistics.txt
 done
 ```
-
-
-
-
-
-
-
-
-###.4 Checking which  genome  we used for each species?
-
-
-
-###.5 Calculating Sequence Statistics Using SeqKit
-We use Seqkit stat command  to summarise and make comparison between protein sequences and DNA sequences.
-#.Syntax of seqkit stats
-seqkit stats [OPTIONS] FILE.
-(i)The  seqkit stats runs the statistics command.
-(ii)[OPTIONS] specifies optional settings that control the output.
-(ii)FILE is the input FASTA or FASTQ sequence file.
 
 
 ## Step-by-Step Tutorial: Generating Genome Statistics with SeqKit
@@ -314,7 +295,7 @@ Each codon consists of three nucleotides and generally specifies one amino acid.
 
 For every species in this dataset, the total CDS length is greater than the total protein length. This is expected because DNA sequences contain nucleotides, while proteins contain amino acids. The numerical values use different units and should not be compared as though they represent the same type of measurement.
 
-GENOME PROJECT3
+
 ### Purpose of Orthofinder
 OrthoFinder is a comparative genomics tool that compares genes across multiple species. Specifically looks at orthogroups, which are sets of genes that are decended from a single gene of the last common ancestor and orthologs, which are the same genes between species. 
 
