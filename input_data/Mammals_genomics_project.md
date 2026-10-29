@@ -364,43 +364,51 @@ To filter using seqkit, we need to clean up files and labelings. This is done by
 
  The syntax above iterates through the species listed in species.txt, filters each species' CDS FASTA file to retain sequences with protein identifiers while excluding records annotated as pseudogenes or partial sequences, saves the filtered records under species-specific filenames, and generates summary statistics for all filtered FASTA files.
 
-#seqkit grep Searches and filters FASTA sequences
+```
+"seqkit grep" Searches and filters FASTA sequences
 
-#-n Searches the full sequence header
+"-n" Searches the full sequence header
 
-#-r interprets search pattern as a regular expression
+"-r" interprets search pattern as a regular expression
 
-#-p specifies the pattern to search for
+"-p" specifies the pattern to search for
 
-#-v inverts the match, excluding matching sequences
+"-v" inverts the match, excluding matching sequences
 
-#| sends output of one command into the next
+"|" sends output of one command into the next
 
-#> redirects final output into a new file
+">" redirects final output into a new file
+```
 
 The first seqkit grep retains sequences containing protein_id= in their headers.
 The second seqkit grep removes sequences containing pseudo=true or partial=.
 This filtering reduces the number of potentially unsuitable coding sequences entering the downstream analysis.
 
 The following commands inspect the original sequences and identify records marked as partial or pseudogenes.
-# Display partial CDS headers
+#### Display partial CDS headers
+```bash
 seqkit grep -n -r -p "partial=" input_data/Homo_sapiens_cds.fna \
     | seqkit seq -n | head -n 3
+```
 
-# Display pseudogene headers
+#### Display pseudogene headers
+```bash
 seqkit grep -n -r -p "pseudo=true" input_data/Homo_sapiens_cds.fna \
     | seqkit seq -n | head -n 3
+```
 
-The filtered file can then be checked:
+The filtered file can then be checked using:
+```bash
 grep -c "pseudo=true" analysis/homSap_complete.fna
-
 grep -c "partial=" analysis/homSap_complete.fna
+```
 
 Both commands are expected to return zero when the specified header patterns have been successfully excluded.
 To compare the number of sequences before and after filtering:
+```bash
 seqkit stats input_data/Homo_sapiens_cds.fna \
     analysis/homSap_complete.fna
-
+```
 
 
 #### 2c. Rename the sequences, and save the original names
@@ -411,3 +419,14 @@ seqkit fx2tab: Converts FASTA sequences into a tabular format.
 analysis/${YOUR_VARIABLE}_longest.fna: Input FASTA file containing the previously filtered sequences.
 >: Redirects the command output into a new file.
 ${YOUR_VARIABLE}_original_headers.tmp: Temporary file containing the original sequence identifiers.
+
+
+### 3. Orthofinder
+
+**Orthologs** are genes in different species that derived from the **same gene in their common ancestor**, separated by a speciation event.
+[OrthoFinder](https://github.com/OrthoFinder/OrthoFinder) finds the orthologs among all our species in four main steps:
+
+1. **All-vs-all search:** compares every protein against every protein of all the species (with DIAMOND, an homology tool similar to BLAST). This is the slowest step.
+2. **Orthogroups:** groups the proteins that descend from a single gene in the common ancestor of all the species. An orthogroup can contain orthologs **and** paralogs.
+3. **Gene trees:** builds a tree for each orthogroup.
+4. **Species tree and orthologs:** infers a rooted species tree, and uses the gene trees to tell apart orthologs from paralogs, and to detect gene duplications.
