@@ -399,3 +399,7 @@ Both commands are expected to return zero when the specified header patterns hav
 To compare the number of sequences before and after filtering:
 seqkit stats input_data/Homo_sapiens_cds.fna \
     analysis/homSap_complete.fna
+
+
+
+#### 2c. Rename the sequences, and save the original names
