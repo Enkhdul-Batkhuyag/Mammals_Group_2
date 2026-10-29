@@ -93,10 +93,10 @@ done
 #grep -c "partial=" analysis/homSap_complete.fna
 
 # Loop to do above for all species within species.txt
-while read -r NAME CODE do;
+while read -r NAME CODE; do
     seqkit grep -n -r -p "protein_id=" input_data/${NAME}_cds.fna \
         | seqkit grep -n -r -v -p "pseudo=true" -p "partial=" > analysis/${CODE}_complete.fna
-done < species.txt
+done < input_data/species.txt
 
 seqkit stats analysis/*_complete.fna
 
@@ -104,13 +104,13 @@ seqkit stats analysis/*_complete.fna
 # Uses output from last loop to keep the longest IDs per gene
 
 while read -r NAME CODE; do
-    seqkit fx2tab -n -1 analysis/${CODE}_complete.fna \
+    seqkit fx2tab -n -l analysis/${CODE}_complete.fna \
     | awk -F'\t' '{ match($1, /\[gene=[^]]+\]/); gene = substr($1, RSTART+6, RLENGTH-7); split($1, id, " "); print gene "\t" id[1] "\t" $2 }' \
     | sort -t$'\t' -k1,1 -k3,3nr \
     | awk -F'\t' '!seen[$1]++ {print $2}' > analysis/${CODE}_longest_ids.txt
 
     seqkit grep -f analysis/${CODE}_longest_ids.txt analysis/${CODE}_complete.fna > analysis/${CODE}_longest.fna
-done
+done < input_data/species.txt
 
 seqkit stats analysis/*_longest.fna 
 
