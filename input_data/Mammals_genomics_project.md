@@ -350,6 +350,9 @@ in genome annotations and transcript isoforms.
 | *Oryzias_latipes* | oryLat |
 | *Takifugu_rubripes* | takRub |
 
+
+2. Filter and rename the sequences with seqkit
+
 ### Understanding codes first
 >```bash
 >seqkit stats NAMEOFYOURFILE
@@ -368,3 +371,15 @@ Displays the first 10 lines of a file by default.
 To organize the comparative genomics analysis, unique species codes were assigned to each of the 15 species included in the dataset. These abbreviated identifiers provide a standardized naming system that simplifies file management, sequence identification, and downstream bioinformatics analysis.
 
 Species codes are particularly useful when working with multiple genomic datasets because they allow each organism to be identified using a short, consistent label rather than its full scientific name.
+
+To filter using seqkit, we need to clean up files and labelings. This is done by removing  psuedogenes and partial CDS. We assigned  Variables for species as "NAME" and  code as "CODE"
+>```bash
+>while read -r NAME CODE do;
+    >seqkit grep -n -r -p "protein_id=" input_data/${NAME}_cds.fna \
+   >     | seqkit grep -n -r -v -p "pseudo=true" -p "partial=" > analysis/${CODE}_complete.fna
+>done < species.txt  
+
+seqkit stats analysis/*_complete.fna
+>
+
+ The syntax above iterates through the species listed in species.txt, filters each species' CDS FASTA file to retain sequences with protein identifiers while excluding records annotated as pseudogenes or partial sequences, saves the filtered records under species-specific filenames, and generates summary statistics for all filtered FASTA files.
