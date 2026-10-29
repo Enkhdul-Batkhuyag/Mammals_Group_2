@@ -333,3 +333,19 @@ in genome annotations and transcript isoforms.
 To organize the comparative genomics analysis, unique species codes were assigned to each of the 15 species included in the dataset. These abbreviated identifiers provide a standardized naming system that simplifies file management, sequence identification, and downstream bioinformatics analysis.
 
 Species codes are particularly useful when working with multiple genomic datasets because they allow each organism to be identified using a short, consistent label rather than its full scientific name.
+The following command filters the original CDS file:
+seqkit grep -n -r -p "protein_id=" input_data/${NAME}_cds.fna \
+    | seqkit grep -n -r -v -p "pseudo=true" -p "partial=" \
+    > analysis/${CODE}_complete.fna
+
+seqkit grep Searches and filters FASTA sequences
+-n Searches the full sequence header
+-r interprets search pattern as a regular expression
+-p specifies the pattern to search for
+-v inverts the match, excluding matching sequences
+| sends output of one command into the next
+> redirects final output into a new file
+
+The first seqkit grep retains sequences containing protein_id= in their headers.
+The second seqkit grep removes sequences containing pseudo=true or partial=.
+This filtering reduces the number of potentially unsuitable coding sequences entering the downstream analysis.
