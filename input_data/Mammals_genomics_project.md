@@ -404,3 +404,10 @@ seqkit stats input_data/Homo_sapiens_cds.fna \
 
 
 #### 2c. Rename the sequences, and save the original names
+Before renaming the sequences, the original protein identifiers must be extracted and saved.
+seqkit fx2tab -n analysis/${YOUR_VARIABLE}_longest.fna > analysis/${YOUR_VARIABLE}_original_headers.tmp
+seqkit fx2tab: Converts FASTA sequences into a tabular format.
+-n: Extracts only the sequence names without nucleotide sequences.
+analysis/${YOUR_VARIABLE}_longest.fna: Input FASTA file containing the previously filtered sequences.
+>: Redirects the command output into a new file.
+${YOUR_VARIABLE}_original_headers.tmp: Temporary file containing the original sequence identifiers.
