@@ -119,7 +119,28 @@ done < input_data/species.txt
 
 seqkit stats analysis/*_longest.fna 
 
-#Step 2c
+# Step 2c from Day 3 MD
+# Script to rename each species sequences and save the original names so we can later retrace if needed
+# Renames each gene with its associated species (i.e. homSap_001 etc)
+
+# Script to save original headers in a seperate file
+seqkit fx2tab -n analysis/${CODE}_longest.fna > analysis/${CODE}_original_headers.tmp
+
+# Script to rename headers using "seqkit replace"
+# -p '.+' flag is define the pattern within the replace tool, (.+ makes it so the whole header is match)
+# -r replaces while the {nr} is a seqkit placeholder (i.e. where we add the gene number)
+# --nr-width 5 allows the number in place of the {nr} to be up to 5 digits (00001 vs 1)
+seqkit replace -p '.+' -r ${CODE}_{nr} --nr-width 5 \
+    analysis/${CODE}_longest.fna > analysis/${CODE}_new_ids_cds.fna
+
+# Script to pull the new headers out
+seqkit seq -n analysis/${CODE}_new_ids_cds.fna > analysis/${CODE}_new_ids.tmp
+
+# Script to join above into an index table
+paste analysis/${CODE}_new_ids.tmp analysis/${CODE}_original_headers.tmp > analysis/${CODE}_headers_index.txt
+
+# Clean up the .tmp (temporary) files
+rm analysis/${CODE}_new_ids.tmp analysis/${CODE}_original_headers.tmp
 
 
 
