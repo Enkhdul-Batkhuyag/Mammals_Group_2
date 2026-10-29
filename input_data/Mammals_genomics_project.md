@@ -349,3 +349,22 @@ seqkit grep Searches and filters FASTA sequences
 The first seqkit grep retains sequences containing protein_id= in their headers.
 The second seqkit grep removes sequences containing pseudo=true or partial=.
 This filtering reduces the number of potentially unsuitable coding sequences entering the downstream analysis.
+
+The following commands inspect the original sequences and identify records marked as partial or pseudogenes.
+# Display partial CDS headers
+seqkit grep -n -r -p "partial=" input_data/Homo_sapiens_cds.fna \
+    | seqkit seq -n | head -n 3
+
+# Display pseudogene headers
+seqkit grep -n -r -p "pseudo=true" input_data/Homo_sapiens_cds.fna \
+    | seqkit seq -n | head -n 3
+
+The filtered file can then be checked:
+grep -c "pseudo=true" analysis/homSap_complete.fna
+
+grep -c "partial=" analysis/homSap_complete.fna
+
+Both commands are expected to return zero when the specified header patterns have been successfully excluded.
+To compare the number of sequences before and after filtering:
+seqkit stats input_data/Homo_sapiens_cds.fna \
+    analysis/homSap_complete.fna
