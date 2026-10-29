@@ -364,12 +364,18 @@ To filter using seqkit, we need to clean up files and labelings. This is done by
 
  The syntax above iterates through the species listed in species.txt, filters each species' CDS FASTA file to retain sequences with protein identifiers while excluding records annotated as pseudogenes or partial sequences, saves the filtered records under species-specific filenames, and generates summary statistics for all filtered FASTA files.
 
-seqkit grep Searches and filters FASTA sequences
--n Searches the full sequence header
--r interprets search pattern as a regular expression
--p specifies the pattern to search for
--v inverts the match, excluding matching sequences
-| sends output of one command into the next
+#seqkit grep Searches and filters FASTA sequences
+
+#-n Searches the full sequence header
+
+#-r interprets search pattern as a regular expression
+
+#-p specifies the pattern to search for
+
+#-v inverts the match, excluding matching sequences
+
+#| sends output of one command into the next
+
 #> redirects final output into a new file
 
 The first seqkit grep retains sequences containing protein_id= in their headers.
