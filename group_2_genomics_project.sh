@@ -31,6 +31,8 @@ SRCDIR="src"
 #unzip input_data/Homo_sapiens.zip -d input_data/Homo_sapiens
 #ls -R input_data/Homo_sapiens
 
+# Step 3 from Day 2 Markdown from Dr. Moreno 
+# Read comments above to understand, below is a loop to do above commented lines in a loop
 # Loop do to above 
 while read -r SPECIES || [[ -n "$SPECIES" ]]       # extra line after "||" makes sure we dont skip any species, "read" command will only run if there is a newline but if the "species.txt" file has no newline the loop will fail, so added a || gate to catch all species 
     do 
@@ -42,11 +44,13 @@ while read -r SPECIES || [[ -n "$SPECIES" ]]       # extra line after "||" makes
     cp input_data/"${SP}"/ncbi_dataset/data/*/protein.faa input_data/"${SP}"_protein.faa         # input_data/"${SP}"/ncbi_dataset/data/ is the folder we created with the unzip command with * to catch all. # "input_data/"${SP}"_cds.fna/protein.faa" adds the species name to each NCBI file 
 done < input_data/species.txt
 
+# Step 4 from Day 2 MD from Dr. Moreno
 # Script to combine all .json into one file and make it readable table file using "dataformat"
 cat input_data/*/ncbi_dataset/data/assembly_data_report.jsonl > output_data/all_assembly_reports.jsonl     # saving into output directory as one combined file 
 # Takes the metadata from all 15 genomes, pull out the accession, species, assembly name and number of protein-coding genes for each, and save them as one table
 dataformat tsv genome --inputfile output_data/all_assembly_reports.jsonl --fields accession,organism-name,assminfo-name,annotinfo-featcount-gene-protein-coding > output_data/genomes_summary.tsv
 
+# Step 5 from Day 2 MD
 # Script to add headers for each column
 seqkit stats -T input_data/Homo_sapiens_protein.faa | head -n 1 > output_data/protein_statistics.txt
 # Loop to calculate the statistics with "seqkit" and "stats"
@@ -61,7 +65,7 @@ for FILE in input_data/*_cds.fna; do
     seqkit stats -T "${FILE}" | tail -n +2 >> output_data/cds_statistics.txt
 done
 
-
+# Step 2a on Day 3 Markdown file from Dr. Moreno
 # Script to clean up files and labelings
 # Removes psuedogenes and partial CDS, keeps longest isoform and renames sequence headers
 # Translates filtered CDS nucleotide seqs to protein sequences
@@ -100,6 +104,7 @@ done < input_data/species.txt
 
 seqkit stats analysis/*_complete.fna
 
+# Step 2b 
 # Script to longest CDS per gene
 # Uses output from last loop to keep the longest IDs per gene
 
@@ -113,6 +118,8 @@ while read -r NAME CODE; do
 done < input_data/species.txt
 
 seqkit stats analysis/*_longest.fna 
+
+#Step 2c
 
 
 
