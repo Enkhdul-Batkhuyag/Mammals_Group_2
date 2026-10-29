@@ -358,16 +358,11 @@ To filter using seqkit, we need to clean up files and labelings. This is done by
 >while read -r NAME CODE do;
     >seqkit grep -n -r -p "protein_id=" input_data/${NAME}_cds.fna \
    >     | seqkit grep -n -r -v -p "pseudo=true" -p "partial=" > analysis/${CODE}_complete.fna
->done < species.txt  
+>done < species.txt
 
-seqkit stats analysis/*_complete.fna
->
+
 
  The syntax above iterates through the species listed in species.txt, filters each species' CDS FASTA file to retain sequences with protein identifiers while excluding records annotated as pseudogenes or partial sequences, saves the filtered records under species-specific filenames, and generates summary statistics for all filtered FASTA files.
-The following command filters the original CDS file:
-seqkit grep -n -r -p "protein_id=" input_data/${NAME}_cds.fna \
-    | seqkit grep -n -r -v -p "pseudo=true" -p "partial=" \
-    > analysis/${CODE}_complete.fna
 
 seqkit grep Searches and filters FASTA sequences
 -n Searches the full sequence header
@@ -375,7 +370,7 @@ seqkit grep Searches and filters FASTA sequences
 -p specifies the pattern to search for
 -v inverts the match, excluding matching sequences
 | sends output of one command into the next
-> redirects final output into a new file
+#> redirects final output into a new file
 
 The first seqkit grep retains sequences containing protein_id= in their headers.
 The second seqkit grep removes sequences containing pseudo=true or partial=.
