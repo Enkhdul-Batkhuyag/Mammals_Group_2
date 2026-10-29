@@ -66,31 +66,31 @@ done
 # Removes psuedogenes and partial CDS, keeps longest isoform and renames sequence headers
 # Translates filtered CDS nucleotide seqs to protein sequences
 # Test specifically for Homo Sapiens files
-NAME="Homo_sapiens"
-CODE="homSap"
+#NAME="Homo_sapiens"
+#CODE="homSap"
 
 # "seqkit grep" searches sequences by ID, name or seq
 # "-n" matches against the full header not just the ID. 
 # "-r" treats the as a regular expression allowing partial matches
 # "-p" indicates the pattern to search for
 # "-v" inverts the match, keeping everything that does NOT match 
-seqkit grep -n -r -p "protein_id=" input_data/${NAME}_cds.fna \
-| seqkit grep -n -r -v -p "pseudo=true" -p "partial=" > analysis/${CODE}_complete.fna
+#seqkit grep -n -r -p "protein_id=" input_data/${NAME}_cds.fna \
+#| seqkit grep -n -r -v -p "pseudo=true" -p "partial=" > analysis/${CODE}_complete.fna
 # First grep keeps records that have a protein ID
 # Second grep removes psuedogenes and partials, the "|" pipes the outputs of the first grep into the second grep
 # Needed two greps since the second grep line has the "-v" flag which will discard the nonmatches
 
 # Header of partial CDS
-seqkit grep -n -r -p "partial=" input_data/Homo_sapiens_cds.fna | seqkit seq -n | head -n 3
+#seqkit grep -n -r -p "partial=" input_data/Homo_sapiens_cds.fna | seqkit seq -n | head -n 3
 # Headers of psuedogenes
-seqkit grep -n -r -p "pseudo=true" input_data/Homo_sapiens_cds.fna | seqkit seq -n | head -n 3
+#seqkit grep -n -r -p "pseudo=true" input_data/Homo_sapiens_cds.fna | seqkit seq -n | head -n 3
 # Headers with no protein IDs
-seqkit grep -n -r -v -p "proteins_id=" input_data/Homo_sapiens_cds.fna | seqkit seq -n | head -n 3
+#seqkit grep -n -r -v -p "proteins_id=" input_data/Homo_sapiens_cds.fna | seqkit seq -n | head -n 3
 # Script to count how many you removed from previous lines
-seqkit stats input_data/Homo_sapiens_cds.fna analysis/homSap_complete.fna # Then subtract the two values to get what was removed (i.e. partials, pseudogenes and no protein IDs)
+#seqkit stats input_data/Homo_sapiens_cds.fna analysis/homSap_complete.fna # Then subtract the two values to get what was removed (i.e. partials, pseudogenes and no protein IDs)
 # Test to see if above scripts worked
-grep -c "pseudo=true" analysis/homSap_complete.fna
-grep -c "partial=" analysis/homSap_complete.fna
+#grep -c "pseudo=true" analysis/homSap_complete.fna
+#grep -c "partial=" analysis/homSap_complete.fna
 
 # Loop to do above for all species within species.txt
 while read -r NAME CODE do;
@@ -100,6 +100,19 @@ done < species.txt
 
 seqkit stats analysis/*_complete.fna
 
+# Script to longest CDS per gene
+# Uses output from last loop to keep the longest IDs per gene
+
+while read -r NAME CODE; do
+    seqkit fx2tab -n -1 analysis/${CODE}_complete.fna \
+    | awk -F'\t' '{ match($1, /\[gene=[^]]+\]/); gene = substr($1, RSTART+6, RLENGTH-7); split($1, id, " "); print gene "\t" id[1] "\t" $2 }' \
+    | sort -t$'\t' -k1,1 -k3,3nr \
+    | awk -F'\t' '!seen[$1]++ {print $2}' > analysis/${CODE}_longest_ids.txt
+
+    seqkit grep -f analysis/${CODE}_longest_ids.txt analysis/${CODE}_complete.fna > analysis/${CODE}_longest.fna
+done
+
+seqkit stats analysis/*_longest.fna 
 
 
 
