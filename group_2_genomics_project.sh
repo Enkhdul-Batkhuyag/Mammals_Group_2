@@ -10,7 +10,7 @@
 #   - Nomthandanzo 
 #   - Jason Looney
 #   - Amber Wright
-# Version 1.0 Nov 2023
+# Version 1.0 Nov 2026
 WORKDIR="Mammals_Group_2"
 INPUTDIR="input_data"
 OUTDIR="output_data"
