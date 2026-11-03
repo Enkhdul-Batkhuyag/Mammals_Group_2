@@ -387,7 +387,7 @@ This filtering reduces the number of potentially unsuitable coding sequences ent
 
 The following commands inspect the original sequences and identify records marked as partial or pseudogenes.
 
-### Display partial CDS headers
+###  Display partial CDS headers
 ```bash
 seqkit grep -n -r -p "partial=" input_data/Homo_sapiens_cds.fna \
     | seqkit seq -n | head -n 3
@@ -412,9 +412,13 @@ To compare the number of sequences before and after filtering:
 seqkit stats input_data/Homo_sapiens_cds.fna \
     analysis/homSap_complete.fna
 ```
+### 2b 
+X2tab refilters sequences. This turns the FASTA into a table, one row per sequence. -n prints the header and -l prints the sequence length, so you get two columns. 
+This code would only work for NCBI files because seqkit is made specifically for those files.
+All of the outputs are around 20,000 genes. Some are less but this could be because those species are not as well annotated as the others. 
 
 
-### Rename the sequences, and save the original names
+### 2c Rename the sequences, and save the original names
 Before renaming the sequences, the original protein identifiers must be extracted and saved.
 
 ```bash
@@ -460,6 +464,21 @@ paste analysis/${CODE}_new_ids.tmp analysis/${CODE}_original_headers.tmp > analy
 rm analysis/${CODE}_new_ids.tmp analysis/${CODE}_original_headers.tmp
 ```
 
+# 3. Translating the renamed CDS sequences into protein sequences
+
+```bash
+mkdir -p analysis/orthofinder/
+seqkit translate analysis/${CODE}_new_ids_cds.fna > analysis/orthofinder/${CODE}_new_ids_protein.faa
+```
+Explain Why do we translate the CDS file and not a gene (genomic) sequence? What would happen if we translated a gene sequence directly?
+
+Answer : We translate the CDS rather than the entire genomic gene sequence because the CDS contains only the regions of DNA that encode a protein. In eukaryotes, genomic gene sequences contain both exons (coding regions) and introns (non-coding regions). Introns must be removed through RNA splicing before translation can produce the correct protein. If we translated the entire genomic gene sequence directly, the introns and other non-coding regions would disrupt the reading frame, potentially producing incorrect amino acid sequences, premature stop codons, or entirely different proteins. Therefore, CDS sequences are used because they represent the protein-coding regions in the correct order, allowing us to obtain the correct amino acid sequence.
+
+
+
+
+
+
 
 
 
@@ -467,7 +486,7 @@ rm analysis/${CODE}_new_ids.tmp analysis/${CODE}_original_headers.tmp
 <br>
 <br>
 
-### Orthofinder
+### ORTHOFINDER
 
 **Orthologs** are genes in different species that derived from the **same gene in their common ancestor**, separated by a speciation event.
 [OrthoFinder](https://github.com/OrthoFinder/OrthoFinder) finds the orthologs among all our species in four main steps:
