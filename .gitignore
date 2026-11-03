@@ -5,3 +5,5 @@
 *.fasta
 *.zip
 *.gz
+analysis/*
+analysis/
