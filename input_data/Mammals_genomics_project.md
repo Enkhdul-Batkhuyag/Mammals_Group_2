@@ -385,7 +385,7 @@ This filtering reduces the number of potentially unsuitable coding sequences ent
 
 The following commands inspect the original sequences and identify records marked as partial or pseudogenes.
 
-### Display partial CDS headers
+###  Display partial CDS headers
 ```bash
 seqkit grep -n -r -p "partial=" input_data/Homo_sapiens_cds.fna \
     | seqkit seq -n | head -n 3
@@ -412,7 +412,7 @@ seqkit stats input_data/Homo_sapiens_cds.fna \
 ```
 
 
-### Rename the sequences, and save the original names
+### 2c Rename the sequences, and save the original names
 Before renaming the sequences, the original protein identifiers must be extracted and saved.
 
 ```bash
@@ -458,8 +458,12 @@ paste analysis/${CODE}_new_ids.tmp analysis/${CODE}_original_headers.tmp > analy
 rm analysis/${CODE}_new_ids.tmp analysis/${CODE}_original_headers.tmp
 ```
 
+Translating the renamed CDS sequences into protein sequences
 
-
+```bash
+mkdir -p analysis/orthofinder/
+seqkit translate analysis/${CODE}_new_ids_cds.fna > analysis/orthofinder/${CODE}_new_ids_protein.faa
+```
 
 <br>
 <br>
