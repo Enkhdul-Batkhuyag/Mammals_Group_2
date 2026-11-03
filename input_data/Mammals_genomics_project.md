@@ -478,7 +478,9 @@ Answer : We translate the CDS rather than the entire genomic gene sequence becau
 mkdir -p analysis/orthofinder/
 seqkit translate analysis/${CODE}_new_ids_cds.fna > analysis/orthofinder/${CODE}_new_ids_protein.faa
 ```
+EXPLAIN THE LOGIC OF THE WHOLE WORKFLOW
 
+The workflow involves obtaining CDS sequences from multiple species, filtering out pseudogenes and partial sequences, and assigning new identifiers to the remaining sequences. The filtered CDS sequences are then translated into protein sequences using SeqKit, followed by generating sequence statistics to assess the data. Finally, the protein sequences are used as input for OrthoFinder to identify orthologous genes across species and investigate their evolutionary relationships.
 
 
 
