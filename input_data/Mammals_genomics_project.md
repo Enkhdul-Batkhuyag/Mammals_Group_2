@@ -412,6 +412,10 @@ To compare the number of sequences before and after filtering:
 seqkit stats input_data/Homo_sapiens_cds.fna \
     analysis/homSap_complete.fna
 ```
+### 2b 
+X2tab refilters sequences. This turns the FASTA into a table, one row per sequence. -n prints the header and -l prints the sequence length, so you get two columns. 
+This code would only work for NCBI files because seqkit is made specifically for those files.
+All of the outputs are around 20,000 genes. Some are less but this could be because those species are not as well annotated as the others. 
 
 
 ### 2c Rename the sequences, and save the original names
