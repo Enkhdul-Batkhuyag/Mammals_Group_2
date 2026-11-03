@@ -464,21 +464,20 @@ paste analysis/${CODE}_new_ids.tmp analysis/${CODE}_original_headers.tmp > analy
 rm analysis/${CODE}_new_ids.tmp analysis/${CODE}_original_headers.tmp
 ```
 
-# 3. Translating the renamed CDS sequences into protein sequences
+### Translating the renamed CDS sequences into protein sequences
+
+We translate the CDS rather than the entire genomic gene sequence because the CDS contains only the regions of DNA that encode a protein. In eukaryotes, genomic gene sequences contain both exons (coding regions) and introns (non-coding regions). Introns must be removed through RNA splicing before translation can produce the correct protein. If we translated the entire genomic gene sequence directly, the introns and other non-coding regions would disrupt the reading frame, potentially producing incorrect amino acid sequences, premature stop codons, or entirely different proteins. Therefore, CDS sequences are used because they represent the protein-coding regions in the correct order, allowing us to obtain the correct amino acid sequence.
 
 
-1.Explain Why do we translate the CDS file and not a gene (genomic) sequence? What would happen if we translated a gene sequence directly?
-
-Answer : We translate the CDS rather than the entire genomic gene sequence because the CDS contains only the regions of DNA that encode a protein. In eukaryotes, genomic gene sequences contain both exons (coding regions) and introns (non-coding regions). Introns must be removed through RNA splicing before translation can produce the correct protein. If we translated the entire genomic gene sequence directly, the introns and other non-coding regions would disrupt the reading frame, potentially producing incorrect amino acid sequences, premature stop codons, or entirely different proteins. Therefore, CDS sequences are used because they represent the protein-coding regions in the correct order, allowing us to obtain the correct amino acid sequence.
-
-
-2.Write and explain the syntax of seqkit translate
+`seqkit translate`: 
 
 ```bash
 mkdir -p analysis/orthofinder/
 seqkit translate analysis/${CODE}_new_ids_cds.fna > analysis/orthofinder/${CODE}_new_ids_protein.faa
 ```
+EXPLAIN THE LOGIC OF THE WHOLE WORKFLOW
 
+The workflow involves obtaining CDS sequences from multiple species, filtering out pseudogenes and partial sequences, and assigning new identifiers to the remaining sequences. The filtered CDS sequences are then translated into protein sequences using SeqKit, followed by generating sequence statistics to assess the data. Finally, the protein sequences are used as input for OrthoFinder to identify orthologous genes across species and investigate their evolutionary relationships.
 
 
 
