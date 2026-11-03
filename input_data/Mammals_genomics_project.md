@@ -2,7 +2,7 @@
 
 
 
-### Week 2 Activity goals:
+### Activity goals:
 - Download genomic data from NCBI with `datasets`, choosing **only** the files you need.
 - Use a loop to download data for many species.
 - Keep track of which genome you used for each species (All of this information should be written in the markdown document).
@@ -295,6 +295,9 @@ Each codon consists of three nucleotides and generally specifies one amino acid.
 
 For every species in this dataset, the total CDS length is greater than the total protein length. This is expected because DNA sequences contain nucleotides, while proteins contain amino acids. The numerical values use different units and should not be compared as though they represent the same type of measurement.
 
+### Activity goals:
+- Prepare our data, we need the longest isoform, i.e one sequence per gene, with short and identical headers in the CDS and protein files.
+- Clean and rename our sequences headers using seqkit, and create a document where we can keep track of the original header names.
 
 ### Purpose of Orthofinder
 OrthoFinder is a comparative genomics tool that compares genes across multiple species. Specifically looks at orthogroups, which are sets of genes that are decended from a single gene of the last common ancestor and orthologs, which are the same genes between species. 
@@ -312,7 +315,7 @@ because each amino acid is encoded by three nucleotides.
 Differences in sequence counts may reflect differences
 in genome annotations and transcript isoforms.
 
-1a. Set up our species codes
+### Our species codes
 | File name | Code |
 | --- | --- |
 | *Homo_sapiens* | homSap |
@@ -332,7 +335,7 @@ in genome annotations and transcript isoforms.
 | *Takifugu_rubripes* | takRub |
 
 
-2. Filter and rename the sequences with seqkit
+### Filter and rename the sequences with seqkit
 
 ### Understanding codes first
 >```bash
@@ -345,10 +348,7 @@ The code above give  statistical summary of your sequence file.
 >
 The code Displays the names or identifiers of sequences in a FASTA file without displaying the actual DNA or protein sequences.
 
->```bash
->head
->
-Displays the first 10 lines of a file by default.
+`head`: Displays the first 10 lines of a file by default.
 To organize the comparative genomics analysis, unique species codes were assigned to each of the 15 species included in the dataset. These abbreviated identifiers provide a standardized naming system that simplifies file management, sequence identification, and downstream bioinformatics analysis.
 
 Species codes are particularly useful when working with multiple genomic datasets because they allow each organism to be identified using a short, consistent label rather than its full scientific name.
@@ -364,34 +364,34 @@ To filter using seqkit, we need to clean up files and labelings. This is done by
 
  The syntax above iterates through the species listed in species.txt, filters each species' CDS FASTA file to retain sequences with protein identifiers while excluding records annotated as pseudogenes or partial sequences, saves the filtered records under species-specific filenames, and generates summary statistics for all filtered FASTA files.
 
-```
-"seqkit grep" Searches and filters FASTA sequences
+`seqkit grep` Searches and filters FASTA sequences
 
-"-n" Searches the full sequence header
+`-n` Searches the full sequence header
 
-"-r" interprets search pattern as a regular expression
+`-r` interprets search pattern as a regular expression
 
-"-p" specifies the pattern to search for
+`-p` specifies the pattern to search for
 
-"-v" inverts the match, excluding matching sequences
+`-v` inverts the match, excluding matching sequences
 
-"|" sends output of one command into the next
+`|` sends output of one command into the next
 
-">" redirects final output into a new file
-```
+`>` redirects final output into a new file
+
 
 The first seqkit grep retains sequences containing protein_id= in their headers.
 The second seqkit grep removes sequences containing pseudo=true or partial=.
 This filtering reduces the number of potentially unsuitable coding sequences entering the downstream analysis.
 
 The following commands inspect the original sequences and identify records marked as partial or pseudogenes.
-#### Display partial CDS headers
+
+### Display partial CDS headers
 ```bash
 seqkit grep -n -r -p "partial=" input_data/Homo_sapiens_cds.fna \
     | seqkit seq -n | head -n 3
 ```
 
-#### Display pseudogene headers
+### Display pseudogene headers
 ```bash
 seqkit grep -n -r -p "pseudo=true" input_data/Homo_sapiens_cds.fna \
     | seqkit seq -n | head -n 3
@@ -405,41 +405,43 @@ grep -c "partial=" analysis/homSap_complete.fna
 
 Both commands are expected to return zero when the specified header patterns have been successfully excluded.
 To compare the number of sequences before and after filtering:
+
 ```bash
 seqkit stats input_data/Homo_sapiens_cds.fna \
     analysis/homSap_complete.fna
 ```
 
 
-#### Rename the sequences, and save the original names
+### Rename the sequences, and save the original names
 Before renaming the sequences, the original protein identifiers must be extracted and saved.
 
 ```bash
 seqkit fx2tab -n analysis/${YOUR_VARIABLE}_longest.fna > analysis/${YOUR_VARIABLE}_original_headers.tmp
 ```
 
-**seqkit fx2tab:** Converts FASTA sequences into a tabular format.
+`seqkit fx2tab`: Converts FASTA sequences into a tabular format.
 <br>
-**-n:** Extracts only the sequence names without nucleotide sequences.
+`-n`: Extracts only the sequence names without nucleotide sequences.
 
 Redirect  the command output into a new file:
 
-**analysis/${YOUR_VARIABLE}_longest.fna:** Input FASTA file containing the previously filtered sequences.
+`analysis/${YOUR_VARIABLE}_longest.fna`: Input FASTA file containing the previously filtered sequences.
 
-**${YOUR_VARIABLE}_original_headers.tmp:** Temporary file containing the original sequence identifiers.
+`${YOUR_VARIABLE}_original_headers.tmp`: Temporary file containing the original sequence identifiers.
 
-#### Rename headers using "seqkit replace"
+### Rename headers using "seqkit replace"
+
 ```bash
 seqkit replace -p '.+' -r ${CODE}_{nr} --nr-width 5 \
     analysis/${CODE}_longest.fna > analysis/${CODE}_new_ids_cds.fna
 ```
-**-p '.+' (-pattern):** specifies regular expression pattern you want to search for in the header ( `.+` makes it so the whole header is match)
+`-p '.+' (-pattern)`: specifies regular expression pattern you want to search for in the header ( `.+` makes it so the whole header is match)
 
-**-r (-replacement):** specifies replacement string that substitues whatever matched the `-p` pattern
+`-r (-replacement)`: specifies replacement string that substitues whatever matched the `-p` pattern
 
-**{nr}:** seqkit placeholder (i.e. where we add the gene number)
+`{nr}`: seqkit placeholder (i.e. where we add the gene number)
 
-**--nr-width 5:** sets the number of digits for the record number (00001 vs 1)
+`--nr-width 5`: sets the number of digits for the record number (00001 vs 1)
 
 #### Pull the new headers out
 ```bash
