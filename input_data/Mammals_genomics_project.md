@@ -430,3 +430,14 @@ ${YOUR_VARIABLE}_original_headers.tmp: Temporary file containing the original se
 2. **Orthogroups:** groups the proteins that descend from a single gene in the common ancestor of all the species. An orthogroup can contain orthologs **and** paralogs.
 3. **Gene trees:** builds a tree for each orthogroup.
 4. **Species tree and orthologs:** infers a rooted species tree, and uses the gene trees to tell apart orthologs from paralogs, and to detect gene duplications.
+
+Orthofinder requirements:
+
+```
+- FASTA proteosome input files
+- One FASTA protein file for each species, directory containing FASTA files, a single .tar, .tar.gz, .tgz, or .zip archive, or directory containing archive files (.tar, .tar.gz, .tgz, .zip)
+- Each file should contain the complete set of protein seq from that species’ genome
+- If proteomes contain multiple isoforms, retain only the longest one
+```
+
+**What decisions is your group taking to organize all the input files, directories, paths etc. to run Orthofinder?
