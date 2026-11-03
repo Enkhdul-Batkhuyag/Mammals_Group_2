@@ -133,7 +133,7 @@ done
 
 ## Step-by-Step Tutorial: Generating Genome Statistics with SeqKit
 
-### (i). Combine the genome assembly reports
+### Combine the genome assembly reports
 
 First, combine the `assembly_data_report.jsonl` files from the genome directories into one file in `output_data`.
 
@@ -143,7 +143,7 @@ cat input_data/*/ncbi_dataset/data/assembly_data_report.jsonl > output_data/all_
 
 The `cat` command combines the files, while `>` saves the combined contents into `all_assembly_reports.jsonl`.
 
-### (ii). Create a genome summary table
+### Create a genome summary table
 
 Use `dataformat` to extract the genome accession, organism name, assembly name, and number of protein-coding genes.
 
@@ -156,7 +156,7 @@ dataformat tsv genome \
 
 This produces a tab-separated table called `genomes_summary.tsv`.
 
-### (iii). Understand the `seqkit stats` command
+### Understand the `seqkit stats` command
 
 SeqKit is a bioinformatics toolkit used to analyze biological sequence files. The `seqkit stats` command calculates basic statistics for FASTA or FASTQ sequence files, including the number of sequences and their lengths.
 
@@ -179,7 +179,7 @@ seqkit stats -T input_data/Homo_sapiens_protein.faa
 
 This calculates statistics for the human protein sequence file.
 
-### (iv). Generate statistics for all protein files
+### Generate statistics for all protein files
 
 First, save the column headers from the human protein file into `protein_statistics.txt`.
 
@@ -204,7 +204,7 @@ done
 
 The final file contains one header row followed by the statistics for all the protein files.
 
-### (v). Generate statistics for all CDS files
+### Generate statistics for all CDS files
 
 CDS stands for *coding DNA sequence*. Repeat the same process for the CDS FASTA files.
 
@@ -224,7 +224,7 @@ done
 
 This creates `cds_statistics.txt`, containing the statistics for all CDS files in one table.
 
-### (vi). Check the output files
+### Check the output files
 
 Use the following commands to inspect the results:
 
@@ -234,12 +234,12 @@ head output_data/cds_statistics.txt
 head output_data/genomes_summary.tsv
 ```
 
-### 5. Get the statistics for each protein and cds file
+### Get the statistics for each protein and cds file
 
 
-Table 2. Sequence statistics for protein and CDS files
+Sequence statistics for protein and CDS files
 
-A. Protein sequence statistics
+### A. Protein sequence statistics
 
 | Species | Number of sequences | Total length (aa) | Minimum length (aa) | Average length (aa) | Maximum length (aa) |
 | --- | --- | --- | --- | --- | --- |
@@ -281,11 +281,15 @@ A. Protein sequence statistics
 
 Column	Meaning
 
-num_seqs	The total number of sequences in the file.
-sum_len	The combined length of all sequences in the file.
-min_len	The length of the shortest sequence.
-avg_len	The average length of the sequences.
-max_len	The length of the longest sequence.
+`num_seqs`	The total number of sequences in the file.
+
+`sum_len`	The combined length of all sequences in the file.
+
+`min_len`	The length of the shortest sequence.
+
+`avg_len`	The average length of the sequences.
+
+`max_len`	The length of the longest sequence.
 
 ### Comparison of protein and CDS sequence statistics
 
@@ -295,14 +299,13 @@ Each codon consists of three nucleotides and generally specifies one amino acid.
 
 For every species in this dataset, the total CDS length is greater than the total protein length. This is expected because DNA sequences contain nucleotides, while proteins contain amino acids. The numerical values use different units and should not be compared as though they represent the same type of measurement.
 
+-------
+
 ### Activity goals:
 - Prepare our data, we need the longest isoform, i.e one sequence per gene, with short and identical headers in the CDS and protein files.
 - Clean and rename our sequences headers using seqkit, and create a document where we can keep track of the original header names.
 
-### Purpose of Orthofinder
-OrthoFinder is a comparative genomics tool that compares genes across multiple species. Specifically looks at orthogroups, which are sets of genes that are decended from a single gene of the last common ancestor and orthologs, which are the same genes between species. 
 
-The input for OrthoFinder is a set of protein sequence files in FASTA format. The output are tables of related genes across species. 
 ### Additional Analysis of Protein and CDS Statistics
 
 The SeqKit analysis was used to compare protein and
@@ -340,12 +343,11 @@ in genome annotations and transcript isoforms.
 ### Understanding codes first
 >```bash
 >seqkit stats NAMEOFYOURFILE
->   
 The code above give  statistical summary of your sequence file.
 
 >```bash
 >seqkit seq -n NAMEOFYOURFILE
->
+
 The code Displays the names or identifiers of sequences in a FASTA file without displaying the actual DNA or protein sequences.
 
 `head`: Displays the first 10 lines of a file by default.
@@ -443,17 +445,17 @@ seqkit replace -p '.+' -r ${CODE}_{nr} --nr-width 5 \
 
 `--nr-width 5`: sets the number of digits for the record number (00001 vs 1)
 
-#### Pull the new headers out
+### Pull the new headers out
 ```bash
 seqkit seq -n analysis/${CODE}_new_ids_cds.fna > analysis/${CODE}_new_ids.tmp
 ```
 
-#### Join above into an index table
+### Join above into an index table
 ```bash
 paste analysis/${CODE}_new_ids.tmp analysis/${CODE}_original_headers.tmp > analysis/${CODE}_headers_index.txt
 ```
 
-#### Clean up the .tmp (temporary) files
+### Clean up the .tmp (temporary) files
 ```bash
 rm analysis/${CODE}_new_ids.tmp analysis/${CODE}_original_headers.tmp
 ```
@@ -480,12 +482,10 @@ seqkit translate analysis/${CODE}_new_ids_cds.fna > analysis/orthofinder/${CODE}
 4. **Species tree and orthologs:** infers a rooted species tree, and uses the gene trees to tell apart orthologs from paralogs, and to detect gene duplications.
 
 Orthofinder requirements:
-
-```
 - FASTA proteosome input files
 - One FASTA protein file for each species, directory containing FASTA files, a single .tar, .tar.gz, .tgz, or .zip archive, or directory containing archive files (.tar, .tar.gz, .tgz, .zip)
 - Each file should contain the complete set of protein seq from that species’ genome
 - If proteomes contain multiple isoforms, retain only the longest one
-```
+
 
 **What decisions is your group taking to organize all the input files, directories, paths etc. to run Orthofinder?
