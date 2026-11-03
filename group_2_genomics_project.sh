@@ -152,5 +152,5 @@ seqkit stats analysis/*_longest.fna
 seqkit stats analysis/orthofinder/*.faa
 
 # Script to remove any empty files that may have been created during the process
-rm -f analysis/_* analysis/orthofinder/_*
+#rm -f analysis/_* analysis/orthofinder/_*
 
