@@ -142,5 +142,17 @@ paste analysis/${CODE}_new_ids.tmp analysis/${CODE}_original_headers.tmp > analy
 # Clean up the .tmp (temporary) files
 rm analysis/${CODE}_new_ids.tmp analysis/${CODE}_original_headers.tmp
 
+# Script to translate the renamed CDS sequences into protein sequences
+
+mkdir -p analysis/orthofinder/
+seqkit translate analysis/${CODE}_new_ids_cds.fna > analysis/orthofinder/${CODE}_new_ids_protein.faa
+
+# Loop to do above for all species within species.txt
+# seqkit has a built in tool "translate" that will translate nucleotide sequences into protein sequences
+while read -r NAME CODE; do
+    seqkit translate analysis/${CODE}_new_ids_cds.fna > analysis/orthofinder/${CODE}_new_ids_protein.faa
+done < input_data/species.txt
+
+seqkit stats analysis/orthofinder/*.faa
 
 
