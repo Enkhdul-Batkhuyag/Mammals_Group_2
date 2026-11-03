@@ -433,6 +433,13 @@ Redirect  the command output into a new file:
 seqkit replace -p '.+' -r ${CODE}_{nr} --nr-width 5 \
     analysis/${CODE}_longest.fna > analysis/${CODE}_new_ids_cds.fna
 ```
+**-p '.+' (-pattern):** specifies regular expression pattern you want to search for in the header ( `.+` makes it so the whole header is match)
+
+**-r (-replacement):** specifies replacement string that substitues whatever matched the `-p` pattern
+
+**{nr}:** seqkit placeholder (i.e. where we add the gene number)
+
+**--nr-width 5:** sets the number of digits for the record number (00001 vs 1)
 
 #### Pull the new headers out
 ```bash
