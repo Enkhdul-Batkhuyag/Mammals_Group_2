@@ -411,7 +411,7 @@ seqkit stats input_data/Homo_sapiens_cds.fna \
 ```
 
 
-#### 2c. Rename the sequences, and save the original names
+#### Rename the sequences, and save the original names
 Before renaming the sequences, the original protein identifiers must be extracted and saved.
 
 ```bash
@@ -428,8 +428,35 @@ Redirect  the command output into a new file:
 
 **${YOUR_VARIABLE}_original_headers.tmp:** Temporary file containing the original sequence identifiers.
 
+#### Rename headers using "seqkit replace"
+```bash
+seqkit replace -p '.+' -r ${CODE}_{nr} --nr-width 5 \
+    analysis/${CODE}_longest.fna > analysis/${CODE}_new_ids_cds.fna
+```
 
-### 3. Orthofinder
+#### Pull the new headers out
+```bash
+seqkit seq -n analysis/${CODE}_new_ids_cds.fna > analysis/${CODE}_new_ids.tmp
+```
+
+#### Join above into an index table
+```bash
+paste analysis/${CODE}_new_ids.tmp analysis/${CODE}_original_headers.tmp > analysis/${CODE}_headers_index.txt
+```
+
+#### Clean up the .tmp (temporary) files
+```bash
+rm analysis/${CODE}_new_ids.tmp analysis/${CODE}_original_headers.tmp
+```
+
+
+
+
+<br>
+<br>
+<br>
+
+### Orthofinder
 
 **Orthologs** are genes in different species that derived from the **same gene in their common ancestor**, separated by a speciation event.
 [OrthoFinder](https://github.com/OrthoFinder/OrthoFinder) finds the orthologs among all our species in four main steps:
