@@ -11,6 +11,7 @@
 #   - Jason Looney
 #   - Amber Wright
 # Version 1.0 Nov 2026
+#--------------------------------------------------#
 WORKDIR="Mammals_Group_2"
 INPUTDIR="input_data"
 OUTDIR="output_data"
@@ -115,44 +116,41 @@ while read -r NAME CODE; do
     | awk -F'\t' '!seen[$1]++ {print $2}' > analysis/${CODE}_longest_ids.txt
 
     seqkit grep -f analysis/${CODE}_longest_ids.txt analysis/${CODE}_complete.fna > analysis/${CODE}_longest.fna
-done < input_data/species.txt
 
-seqkit stats analysis/*_longest.fna 
 
-# Step 2c from Day 3 MD
-# Script to rename each species sequences and save the original names so we can later retrace if needed
-# Renames each gene with its associated species (i.e. homSap_001 etc)
+    # seqkit stats analysis/*_longest.fna (sanity check to see if the number of sequences is less than the previous step)
 
-# Script to save original headers in a seperate file
-seqkit fx2tab -n analysis/${CODE}_longest.fna > analysis/${CODE}_original_headers.tmp
 
-# Script to rename headers using "seqkit replace"
-# -p '.+' flag is define the pattern within the replace tool, (.+ makes it so the whole header is match)
-# -r replaces while the {nr} is a seqkit placeholder (i.e. where we add the gene number)
-# --nr-width 5 allows the number in place of the {nr} to be up to 5 digits (00001 vs 1)
-seqkit replace -p '.+' -r ${CODE}_{nr} --nr-width 5 \
-    analysis/${CODE}_longest.fna > analysis/${CODE}_new_ids_cds.fna
+    # Step 2c from Day 3 MD
+    # Script to rename each species sequences and save the original names so we can later retrace if needed
+    # Renames each gene with its associated species (i.e. homSap_001 etc)
 
-# Script to pull the new headers out
-seqkit seq -n analysis/${CODE}_new_ids_cds.fna > analysis/${CODE}_new_ids.tmp
+    # Script to save original headers in a seperate file
+    seqkit fx2tab -n analysis/${CODE}_longest.fna > analysis/${CODE}_original_headers.tmp
 
-# Script to join above into an index table
-paste analysis/${CODE}_new_ids.tmp analysis/${CODE}_original_headers.tmp > analysis/${CODE}_headers_index.txt
+    # Script to rename headers using "seqkit replace"
+    # -p '.+' flag is define the pattern within the replace tool, (.+ makes it so the whole header is match)
+    # -r replaces while the {nr} is a seqkit placeholder (i.e. where we add the gene number)
+    # --nr-width 5 allows the number in place of the {nr} to be up to 5 digits (00001 vs 1)
+    seqkit replace -p '.+' -r ${CODE}_{nr} --nr-width 5 \
+        analysis/${CODE}_longest.fna > analysis/${CODE}_new_ids_cds.fna
 
-# Clean up the .tmp (temporary) files
-rm analysis/${CODE}_new_ids.tmp analysis/${CODE}_original_headers.tmp
+    # Script to pull the new headers out
+    seqkit seq -n analysis/${CODE}_new_ids_cds.fna > analysis/${CODE}_new_ids.tmp
 
-# Script to translate the renamed CDS sequences into protein sequences
+    # Script to join above into an index table
+    paste analysis/${CODE}_new_ids.tmp analysis/${CODE}_original_headers.tmp > analysis/${CODE}_headers_index.txt
 
-mkdir -p analysis/orthofinder/
-seqkit translate analysis/${CODE}_new_ids_cds.fna > analysis/orthofinder/${CODE}_new_ids_protein.faa
+    # Clean up the .tmp (temporary) files
+    rm analysis/${CODE}_new_ids.tmp analysis/${CODE}_original_headers.tmp
 
-# Loop to do above for all species within species.txt
-# seqkit has a built in tool "translate" that will translate nucleotide sequences into protein sequences
-while read -r NAME CODE; do
+    # Script to translate the renamed CDS sequences into protein sequences
     seqkit translate analysis/${CODE}_new_ids_cds.fna > analysis/orthofinder/${CODE}_new_ids_protein.faa
 done < input_data/species.txt
 
+seqkit stats analysis/*_longest.fna
 seqkit stats analysis/orthofinder/*.faa
 
+# Script to remove any empty files that may have been created during the process
+rm -f analysis/_* analysis/orthofinder/_*
 
