@@ -463,7 +463,7 @@ rm analysis/${CODE}_new_ids.tmp analysis/${CODE}_original_headers.tmp
 <br>
 <br>
 
-### Orthofinder
+### ORTHOFINDER
 
 **Orthologs** are genes in different species that derived from the **same gene in their common ancestor**, separated by a speciation event.
 [OrthoFinder](https://github.com/OrthoFinder/OrthoFinder) finds the orthologs among all our species in four main steps:
