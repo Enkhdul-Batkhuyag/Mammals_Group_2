@@ -15,3 +15,4 @@ Nomthandazo Nsingo
 | Jason Looney | JTlooney92 | Enrichment Analysis| Wolf, I was a part of the wolfpack at NC State|
 
 
+scp -P 2014 ebatkhuyag@bio-toolkit:/data/btec_640/genomics_project/Mammals_Group_2/analysis/orthofinder/OrthoFinder/Results_Nov03/Orthogroups .
