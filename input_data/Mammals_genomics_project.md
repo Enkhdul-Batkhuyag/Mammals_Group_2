@@ -355,12 +355,13 @@ To organize the comparative genomics analysis, unique species codes were assigne
 
 Species codes are particularly useful when working with multiple genomic datasets because they allow each organism to be identified using a short, consistent label rather than its full scientific name.
 
-To filter using seqkit, we need to clean up files and labelings. This is done by removing  psuedogenes and partial CDS. We assigned  Variables for species as "NAME" and  code as "CODE"
->```bash
->while read -r NAME CODE do;
-    >seqkit grep -n -r -p "protein_id=" input_data/${NAME}_cds.fna \
-   >     | seqkit grep -n -r -v -p "pseudo=true" -p "partial=" > analysis/${CODE}_complete.fna
->done < species.txt
+To filter using seqkit, we need to clean up files and labelings. This is done by removing  psuedogenes and partial CDS. We assigned variables for species as "NAME" and code as "CODE"
+```bash
+while read -r NAME CODE; do
+    seqkit grep -n -r -p "protein_id=" input_data/${NAME}_cds.fna \
+        | seqkit grep -n -r -v -p "pseudo=true" -p "partial=" > analysis/${CODE}_complete.fna
+done < input_data/species.txt
+```
 
 
 
@@ -480,14 +481,6 @@ EXPLAIN THE LOGIC OF THE WHOLE WORKFLOW
 The workflow involves obtaining CDS sequences from multiple species, filtering out pseudogenes and partial sequences, and assigning new identifiers to the remaining sequences. The filtered CDS sequences are then translated into protein sequences using SeqKit, followed by generating sequence statistics to assess the data. Finally, the protein sequences are used as input for OrthoFinder to identify orthologous genes across species and investigate their evolutionary relationships.
 
 
-
-
-
-
-<br>
-<br>
-<br>
-
 ### ORTHOFINDER
 
 **Orthologs** are genes in different species that derived from the **same gene in their common ancestor**, separated by a speciation event.
@@ -504,5 +497,9 @@ Orthofinder requirements:
 - Each file should contain the complete set of protein seq from that species’ genome
 - If proteomes contain multiple isoforms, retain only the longest one
 
+**To run Orthofinder:**
 
-**What decisions is your group taking to organize all the input files, directories, paths etc. to run Orthofinder?
+```bash
+seqkit stats analysis/*_longest.fna
+seqkit stats analysis/orthofinder/*.faa
+```
