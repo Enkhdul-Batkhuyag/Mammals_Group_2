@@ -508,3 +508,26 @@ orthofinder -f ${WORKDIR}/${ANALYSISDIR}/orthofinder -t 1
 ```bash
 bash sh orthofinder_script.sh
 ```
+seqkit stats analysis/*_longest.fna
+seqkit stats analysis/orthofinder/*.faa
+```
+
+### Genome Project 04 Table
+| Directory / file | What is inside? (your own words) | Number of files | Will we
+use it? For which step? |
+| --- | --- | --- | --- |
+| `Orthogroups/Orthogroups.tsv` | | | |
+| `Orthogroups/Orthogroups.GeneCount.tsv` | | | |
+| `Orthogroups/Orthogroups_SingleCopyOrthologues.txt` | | | |
+| `Orthogroups/Orthogroups_UnassignedGenes.tsv` | | | |
+| `Orthogroup_Sequences/` | | | |
+| `Single_Copy_Orthologue_Sequences/` | | | |
+| `Gene_Trees/` | | | |
+| `Resolved_Gene_Trees/` | | | |
+| `Species_Tree/` | | | |
+| `Orthologues/` | | | |
+| `Gene_Duplication_Events/` | | | |
+| `Comparative_Genomics_Statistics/` | | | |
+| `Phylogenetic_Hierarchical_Orthogroups/` (only in some versions) | | | |
+| `WorkingDirectory/` | | | |
+| `Log.txt` and `Citation.txt` | | | |
