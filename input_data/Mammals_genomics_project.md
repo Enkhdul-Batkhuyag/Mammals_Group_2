@@ -500,6 +500,11 @@ Orthofinder requirements:
 **To run Orthofinder:**
 
 ```bash
-seqkit stats analysis/*_longest.fna
-seqkit stats analysis/orthofinder/*.faa
+[Define variables]
+
+orthofinder -f ${WORKDIR}/${ANALYSISDIR}/orthofinder -t 1
+```
+
+```bash
+bash sh orthofinder_script.sh
 ```
