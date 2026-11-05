@@ -16,3 +16,6 @@ Nomthandazo Nsingo
 
 
 scp -r -P 2014 ebatkhuyag@tule:/data/btec_640/genomics_project/Mammals_Group_2/analysis/orthofinder/OrthoFinder/Results_Nov03/FILENAME .
+
+Result for Citation.txt is 
+Citation.txt                                  100% 2769     1.8MB/s   00:00    
