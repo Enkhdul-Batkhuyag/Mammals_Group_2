@@ -531,3 +531,48 @@ use it? For which step? |
 | `Phylogenetic_Hierarchical_Orthogroups/` (only in some versions) | | | |
 | `WorkingDirectory/` | | | |
 | `Log.txt` and `Citation.txt` | | | |
+
+
+#NOMTHANDAZO NSINGO : DIRECTORIES I ANALYZED ARE Phylogenetic_Hierarchical_Orthogroups and Phylogenetically_Misplaced_Genes
+
+#1.How would you filter the the data to get only rows with single copy orthologs present in ALL the species.
+
+Filtering for Single-Copy Orthologs
+Objective: Identify orthogroups containing exactly one gene from each of the 15 species.
+
+Workflow:
+
+1. Navigate to the working directory containing the Phylogenetic_Hierarchical_Orthogroups folder.
+
+2. Create a new directory called Single_Copy_Orthologs to store the filtered results.
+
+3. Iterate through all the TSV files (N1.tsv–N13.tsv) in the Phylogenetic_Hierarchical_Orthogroups directory.
+
+4. Use AWK with tab-separated fields to examine each orthogroup across all 15 species.
+
+5. Apply the following filtering criteria:
+- Exclude orthogroups with empty cells (missing genes).
+- Exclude orthogroups containing multiple genes in any species.
+- Retain only orthogroups containing exactly one gene from each of the 15 species.
+6. Save the qualifying orthogroups into corresponding TSV files in the Single_Copy_Orthologs directory, preserving the original column headers.
+
+7. Finally, count the number of single-copy orthogroups identified in each output file to assess the filtering results.
+
+Expected outcome: A collection of TSV files containing only single-copy orthologs that are consistently represented across all 15 species.
+
+
+#2. How to filter data to get only rows with Orthogroups present in all the species except your group of interest.
+Workflow:
+
+1. Navigate to the Phylogenetic_Hierarchical_Orthogroups directory containing the hierarchical orthogroup TSV files.
+
+2. Identify the column corresponding to the group of interest (e.g., anaPla_new_ids_protein).
+
+3. Examine each orthogroup across all species, excluding the group of interest from the filtering process.
+
+4. Apply the following criteria:
+- Retain orthogroups with at least one gene present in every other species.
+- Allow the group of interest to have an empty cell.
+- Exclude orthogroups with missing genes in any of the other species.
+- The group of interest can either have a gene or be absent.
+5. Save the filtered orthogroups into a new directory, keeping the original TSV structure and column headers.
