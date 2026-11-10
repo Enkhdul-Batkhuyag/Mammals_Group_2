@@ -613,6 +613,7 @@ Save all nucleotide FASTA files in a new directory, with one file per single-cop
 Expected outcome:
 A directory containing nucleotide FASTA files for each single-copy orthogroup, with filenames incorporating both the orthogroup ID and gene name.
 
+
 #Jason Looney md for genomics project 5a
 
 #Workflow option
