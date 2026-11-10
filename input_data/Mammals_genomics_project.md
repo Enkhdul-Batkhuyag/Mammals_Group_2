@@ -576,3 +576,15 @@ Workflow:
 - Exclude orthogroups with missing genes in any of the other species.
 - The group of interest can either have a gene or be absent.
 5. Save the filtered orthogroups into a new directory, keeping the original TSV structure and column headers.
+
+Dula's Workflow for Markdown Day 5 assignment
+#Workflow for getting nucleotide sequences from our corresponding species and species code
+#needed inputs: {SPECIES}_new_ids_cds.fna and {SPECIES}_headers_index.txt
+#commands: seqkit fx2tab to create a table with the headers from the headers index file and 	  combine with the cds.fna files 
+#	  Loop (while;read do) to loop it through each species 
+#outputs: A new file ending in a fasta suffix that has a gene and all 15 species orthologue nucleotide sequence within it. Similar to the #orthofinder output but nucleotides seq instead. 
+
+#1. we already have the file with the nucleotide sequences for each species, just the sequences are all combined
+#2. we want to separate each gene and create a new file for each gene that has the corresponding information from all 15 species
+#3. I think we would use the {SPECIES}_headers_index.txt file and use grep table command to create a new fasta file with renamed gene files
+#4. want to create ~5000 files that corresponds to a single gene and has all 15 species orthologs within the file 
