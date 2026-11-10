@@ -500,11 +500,17 @@ Orthofinder requirements:
 **To run Orthofinder:**
 
 ```bash
-[Define variables]
+DEFINE VARIABLES:
+
+WORKDIR="Mammals_Group_2"
+INPUTDIR="input_data"
+OUTDIR="output_data"
+ANALYSISDIR="analysis"
+SRCDIR="src"
 
 orthofinder -f ${WORKDIR}/${ANALYSISDIR}/orthofinder -t 1
 ```
-
+Run the sh command on bash terminal
 ```bash
-bash sh orthofinder_script.sh
+sh orthofinder_script.sh
 ```
