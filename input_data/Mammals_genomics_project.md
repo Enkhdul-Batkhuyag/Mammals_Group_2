@@ -626,13 +626,13 @@ Expected outcome:
 A directory containing nucleotide FASTA files for each single-copy orthogroup, with filenames incorporating both the orthogroup ID and gene name.
 
 
-#Jason Looney md for genomics project 5a
+# Jason Looney md for genomics project 5a
 
 #Workflow option
 1. Locate Orthofinder's `Single_Copy_Orthologue_Sequences` directory containing protein FASTA files for each single-copy orthogroup (OG).
 2. Locate the renamed CDS FASTA for each of the 15 species and the species-specific header index files created earlier in the project. Make sure protein and CDS headers use the same unique IDs.
 3. For each OG, find the human protein sequence ID (`homSap_...`) and look up that ID in `homSap_headers_index.txt`.
-4. Extract the value in `[gene=GENE_NAME]` from the human original NCBI header. Use this name to label the OG as `OG0000123_GENE_NAME` (or `UNANNOTATED` when absent). Human annotation is used consistently because it is generally more complete.
+4. Extract the value in `[gene=GENE_NAME]` from the human original NCBI header. Use this name to label the OG as `OG0000123_GENE_NAME` (or `UNANNOTATED` when absent). Human annotation is used consistently because it is generally more complete. Use OG00005_TTC8.fasta
 5. Read each protein header in the OG and find the matching nucleotide CDS by exact ID in the corresponding species FASTA. Combine the 15 CDS records into one nucleotide FASTA for that OG, retaining identical sequence IDs.
 6. Copy the original protein records to a new analysis directory; do not modify Orthofinder's originals. Remove terminal `*` from proteins and terminal `TAA`, `TAG`, or `TGA` from CDS with `seqkit replace`.
 7. Align the cleaned proteins with `mafft --auto`. Convert each protein alignment plus its corresponding unaligned cleaned CDS into a codon alignment with PAL2NAL in FASTA format.
@@ -648,15 +648,15 @@ cd ~/btec_640
 git clone https://github.com/liaochenlanruo/PAL2NAL.git
 chmod +x PAL2NAL/pal2nal.pl
 
-#Edit paths in the scripts (or export directory overrides) first
-bash scripts/06_prepare_files.sh
-bash scripts/07_alignment.sh
 
-#Illustrative commands inside the pipeline
+#commands inside the workflow
 seqkit replace -s -p '\*$' -r '' input_protein.fa > protein_clean.fasta
 seqkit replace -s -p '(?i)(TAA|TAG|TGA)$' -r '' input_cds.fasta > cds_clean.fasta
 mafft --auto protein_clean.fasta > protein.aln
 perl ~/btec_640/PAL2NAL/pal2nal.pl protein.aln cds_clean.fasta -output fasta > codon.fasta
+
+#summary
+Once generated nucleotide FASTA files for each single-copy orthogroup are created, the sequences will be validated to ensure that each file contain 15 species, sequence identifiers are consistent between nucleotide and protein datasets. Stop codons will be removed from working copies without altering the original OrthoFinder files. Protein sequences will be aligned using MAFFT, then codon-aware nucleotide alignment using PAL2NAL. The codon alignments will be checked for ORF, missing sequence, internal stop codons, matching phylogenetic tree labels. Validated alignments will be organized by orthogroup ID and gene name for subsequent positive-selection analysis using HyPhy BUSTED.
 
 # Amber's Workflow
 Which will be your working directory for the selection analysis.
