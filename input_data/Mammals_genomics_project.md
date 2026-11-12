@@ -630,7 +630,7 @@ A directory containing nucleotide FASTA files for each single-copy orthogroup, w
 
 #Workflow option
 1. Locate Orthofinder's `Single_Copy_Orthologue_Sequences` directory containing protein FASTA files for each single-copy orthogroup (OG).
-2. Locate the renamed CDS FASTA for each of the 15 species and the species-specific header index files created earlier in the project. Confirm that protein and CDS headers use the same unique IDs.
+2. Locate the renamed CDS FASTA for each of the 15 species and the species-specific header index files created earlier in the project. Make sure protein and CDS headers use the same unique IDs.
 3. For each OG, find the human protein sequence ID (`homSap_...`) and look up that ID in `homSap_headers_index.txt`.
 4. Extract the value in `[gene=GENE_NAME]` from the human original NCBI header. Use this name to label the OG as `OG0000123_GENE_NAME` (or `UNANNOTATED` when absent). Human annotation is used consistently because it is generally more complete.
 5. Read each protein header in the OG and find the matching nucleotide CDS by exact ID in the corresponding species FASTA. Combine the 15 CDS records into one nucleotide FASTA for that OG, retaining identical sequence IDs.
