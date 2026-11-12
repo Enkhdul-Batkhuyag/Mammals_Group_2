@@ -29,8 +29,10 @@ cat *_new_ids_cds.fna > all_species_cds.fna
 seqkit seq -n ORTHO_SC/OG0001.fa > OG001_headers.txt
 
 #Loop
+# -n prints the headers names
+# -i keeps id before first space
 for file in ORTHO_SC/*.fa; do
-
+    seqkit seq -n -i "$
 
 # Script from MD2/Dula's script LINES 32-38
 ## Script to add headers for each column
