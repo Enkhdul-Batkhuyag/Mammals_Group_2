@@ -676,3 +676,15 @@ The CDS files are in input_data
 Homo_sapiens_cds.fna - example of file
 Create a loop using files in Single_Copy_Orthologue_Sequences
 Headers for files in Single_Copy_Orthoglogue_Sequences → OG ID
+
+
+Ciara's workflow
+
+1. Open Single_Copy_Orthologue_Sequences to find single gene copies (OG fa files)
+2. Inside each orthogroup files find the species headers (homSap, musMus, bosTau)
+3. Open the header file for the species (hom_Sap_headers_index.txt)
+4. Isolate the code inside [gene=] (gene=OR4F5)
+5. Read every file in the orthofinder and extract all the coding sequences from each the species 
+6. Save the extracted sequence as a new file: OG001234_OR4F5.fasta
+7. In the OrthoFinder protein files, read through the sequences and remove all the “ * “ 
+8. Read through each sequences again and verify if the end of the sequence is a stop codon (TAA, TAG, TGA) and remove them
