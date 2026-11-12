@@ -525,21 +525,27 @@ seqkit stats analysis/orthofinder/*.faa
 | Directory / file | What is inside? (your own words) | Number of files | Will we
 use it? For which step? |
 | --- | --- | --- | --- |
-| `Orthogroups/Orthogroups.tsv` | | | |
-| `Orthogroups/Orthogroups.GeneCount.tsv` | | | |
-| `Orthogroups/Orthogroups_SingleCopyOrthologues.txt` | | | |
-| `Orthogroups/Orthogroups_UnassignedGenes.tsv` | | | |
-| `Orthogroup_Sequences/` | | | |
-| `Single_Copy_Orthologue_Sequences/` | | | |
-| `Gene_Trees/` | | | |
-| `Resolved_Gene_Trees/` | | | |
-| `Species_Tree/` | | | |
-| `Orthologues/` | | | |
-| `Gene_Duplication_Events/` | | | |
-| `Comparative_Genomics_Statistics/` | | | |
-| `Phylogenetic_Hierarchical_Orthogroups/` (only in some versions) | | | |
-| `WorkingDirectory/` | | | |
-| `Log.txt` and `Citation.txt` | | | |
+
+### Genome Project 04 Table
+
+| Directory / File | What is inside? (your own words) | Number of files | Will we use it? For which step? |
+|---|---|---|---|
+| `Orthogroups/Orthogroups.tsv` | Lists orthogroups and their member genes across species. | 1 | Yes. Identify gene families and compare orthologs. |
+| `Orthogroups/Orthogroups.GeneCount.tsv` | Shows the number of genes from each species in every orthogroup. | 1 | Yes. Identify potential gene losses and duplications. |
+| `Orthogroups/Orthogroups_SingleCopyOrthologues.txt` | Lists orthogroups containing exactly one gene per species. | 1 | Yes. Select genes for positive-selection analysis in Project 5a. |
+| `Orthogroups/Orthogroups_UnassignedGenes.tsv` | Lists genes that OrthoFinder could not assign to an orthogroup. | 1 | Optional. Investigate unassigned genes. |
+| `Orthogroup_Sequences/` | Contains FASTA files with sequences grouped by orthogroup. | Varies | Optional. Review gene-family sequences. |
+| `Single_Copy_Orthologue_Sequences/` | Contains protein FASTA files for single-copy orthogroups. | Varies | Yes. Retrieve proteins for MAFFT alignment in Project 5a. |
+| `Gene_Trees/` | Contains phylogenetic trees inferred for individual gene families. | Varies | Optional. Examine evolutionary relationships. |
+| `Resolved_Gene_Trees/` | Contains gene trees reconciled with the species tree. | Varies | Optional. Examine gene evolutionary histories. |
+| `Species_Tree/` | Contains the inferred evolutionary tree of the analyzed species. | Varies | Yes. Prepare the phylogenetic tree for BUSTED in Project 5a. |
+| `Orthologues/` | Contains files identifying orthologous genes between species. | Varies | Yes. Compare ortholog relationships. |
+| `Gene_Duplication_Events/` | Contains information about inferred gene duplication events. | Varies | Optional. Study gene-family expansion. |
+| `Comparative_Genomics_Statistics/` | Contains summary statistics from the comparative genomics analysis. | Varies | Yes. Summarize OrthoFinder results in the report. |
+| `Phylogenetic_Hierarchical_Orthogroups/` | Contains hierarchical orthogroups inferred at evolutionary nodes. | Varies | Optional. Examine gene-family evolution. |
+| `WorkingDirectory/` | Contains intermediate files generated during OrthoFinder processing. | Varies | Usually no. Mainly useful for troubleshooting. |
+| `Log.txt` and `Citation.txt` | Contains the analysis log and software citation information. | 2 | Yes. Document methods, software, and troubleshooting. |
+
 
 
 #NOMTHANDAZO NSINGO Day 4 : DIRECTORIES I ANALYZED ARE Phylogenetic_Hierarchical_Orthogroups and Phylogenetically_Misplaced_Genes
