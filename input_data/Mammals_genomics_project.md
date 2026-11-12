@@ -589,8 +589,7 @@ Workflow:
 Dula's Workflow for Markdown Day 5 assignment
 #Workflow for getting nucleotide sequences from our corresponding species and species code
 #needed inputs: {SPECIES}_new_ids_cds.fna and {SPECIES}_headers_index.txt
-#commands: seqkit fx2tab to create a table with the headers from the headers index file and 	  combine with the cds.fna files 
-#	  Loop (while;read do) to loop it through each species 
+#commands: seqkit fx2tab to create a table with the headers from the headers index file and 	  combine with the cds.fna files #Loop (while;read do) to loop it through each species 
 #outputs: A new file ending in a fasta suffix that has a gene and all 15 species orthologue nucleotide sequence within it. Similar to the #orthofinder output but nucleotides seq instead. 
 
 #1. we already have the file with the nucleotide sequences for each species, just the sequences are all combined
