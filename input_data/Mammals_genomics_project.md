@@ -519,6 +519,7 @@ bash sh orthofinder_script.sh
 seqkit stats analysis/*_longest.fna
 seqkit stats analysis/orthofinder/*.faa
 ```
+---
 
 ### Genome Project 04 Table
 | Directory / file | What is inside? (your own words) | Number of files | Will we
