@@ -688,3 +688,5 @@ Ciara's workflow
 6. Save the extracted sequence as a new file: OG001234_OR4F5.fasta
 7. In the OrthoFinder protein files, read through the sequences and remove all the “ * “ 
 8. Read through each sequences again and verify if the end of the sequence is a stop codon (TAA, TAG, TGA) and remove them
+9. Use MAFFT and PAL2NAL to align proteins
+
