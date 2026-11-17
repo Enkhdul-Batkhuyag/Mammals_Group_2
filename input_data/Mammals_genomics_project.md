@@ -546,17 +546,30 @@ seqkit stats analysis/orthofinder/*.faa
 ---
 
 
+# NOMTHANDAZO NSINGO Day 4 WORKFLOW 1: DIRECTORIES I ANALYZED ARE Phylogenetic_Hierarchical_Orthogroups and Phylogenetically_Misplaced_Genes
 ## NOMTHANDAZO NSINGO Day 4 : DIRECTORIES I ANALYZED ARE Phylogenetic_Hierarchical_Orthogroups and Phylogenetically_Misplaced_Genes
 
 ### 1.How would you filter the the data to get only rows with single copy orthologs present in ALL the species.
 
 Filtering for Single-Copy Orthologs
-Objective: Identify orthogroups containing exactly one gene from each of the 15 species.
 
 Workflow:
+#a I would navigate to the working directory containing the Phylogenetic_Hierarchical_Orthogroups folder.
+#b I would create a new directory called Single_Copy_Orthologs to store the filtered results.
+#c I would use AWK to examine each orthogroup across all 15 species.
+#d I would exclude orthogroups with empty cells (missing genes).
+#e I would retain only orthogroups containing exactly one gene from each of the 15 species.
+#f I would save the qualifying orthogroups into corresponding TSV files in the Single_Copy_Orthologs directory, preserving the original column headers.
+#g I would finally, count the number of single-copy orthogroups identified in each output file to assess the filtering results.
 
-1. Navigate to the working directory containing the Phylogenetic_Hierarchical_Orthogroups folder.
+# WORKFLOW2: NOMTHANDAZO NSINGO DAY 4 MARKDOWN. 
 
+WORKFLOW 2: How to filter data to get only rows with Orthogroups present in all the species except your group of interest.
+Workflow:
+
+#a I would navigate to the Phylogenetic_Hierarchical_Orthogroups directory containing the hierarchical orthogroup TSV files.
+#b I would identify the column corresponding to the group of interest (e.g., anaPla_new_ids_protein).
+#c I would examine each orthogroup across all species, excluding the group of interest from the filtering process.
 2. Create a new directory called Single_Copy_Orthologs to store the filtered results.
 
 3. Iterate through all the TSV files (N1.tsv–N13.tsv) in the Phylogenetic_Hierarchical_Orthogroups directory.
