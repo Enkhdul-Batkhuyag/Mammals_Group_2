@@ -521,10 +521,7 @@ seqkit stats analysis/orthofinder/*.faa
 ```
 ---
 
-### Genome Project 04 Table
-| Directory / file | What is inside? (your own words) | Number of files | Will we
-use it? For which step? |
-| --- | --- | --- | --- |
+
 
 ### Genome Project 04 Table
 
@@ -546,11 +543,13 @@ use it? For which step? |
 | `WorkingDirectory/` | Contains intermediate files generated during OrthoFinder processing. | Varies | Usually no. Mainly useful for troubleshooting. |
 | `Log.txt` and `Citation.txt` | Contains the analysis log and software citation information. | 2 | Yes. Document methods, software, and troubleshooting. |
 
+---
 
 
 # NOMTHANDAZO NSINGO Day 4 WORKFLOW 1: DIRECTORIES I ANALYZED ARE Phylogenetic_Hierarchical_Orthogroups and Phylogenetically_Misplaced_Genes
+## NOMTHANDAZO NSINGO Day 4 : DIRECTORIES I ANALYZED ARE Phylogenetic_Hierarchical_Orthogroups and Phylogenetically_Misplaced_Genes
 
-#1.How would you filter the the data to get only rows with single copy orthologs present in ALL the species.
+### 1.How would you filter the the data to get only rows with single copy orthologs present in ALL the species.
 
 Filtering for Single-Copy Orthologs
 
@@ -571,9 +570,54 @@ Workflow:
 #a I would navigate to the Phylogenetic_Hierarchical_Orthogroups directory containing the hierarchical orthogroup TSV files.
 #b I would identify the column corresponding to the group of interest (e.g., anaPla_new_ids_protein).
 #c I would examine each orthogroup across all species, excluding the group of interest from the filtering process.
+2. Create a new directory called Single_Copy_Orthologs to store the filtered results.
 
-# Dula's Workflow for Markdown Day 5 assignment
-## Workflow for getting nucleotide sequences from our corresponding species and species code
+3. Iterate through all the TSV files (N1.tsv–N13.tsv) in the Phylogenetic_Hierarchical_Orthogroups directory.
+
+4. Use AWK with tab-separated fields to examine each orthogroup across all 15 species.
+
+5. Apply the following filtering criteria:
+- Exclude orthogroups with empty cells (missing genes).
+- Exclude orthogroups containing multiple genes in any species.
+- Retain only orthogroups containing exactly one gene from each of the 15 species.
+6. Save the qualifying orthogroups into corresponding TSV files in the Single_Copy_Orthologs directory, preserving the original column headers.
+
+7. Finally, count the number of single-copy orthogroups identified in each output file to assess the filtering results.
+
+Expected outcome: A collection of TSV files containing only single-copy orthologs that are consistently represented across all 15 species.
+
+
+### 2. How to filter data to get only rows with Orthogroups present in all the species except your group of interest.
+Workflow:
+
+1. Navigate to the Phylogenetic_Hierarchical_Orthogroups directory containing the hierarchical orthogroup TSV files.
+
+2. Identify the column corresponding to the group of interest (e.g., anaPla_new_ids_protein).
+
+3. Examine each orthogroup across all species, excluding the group of interest from the filtering process.
+
+4. Apply the following criteria:
+- Retain orthogroups with at least one gene present in every other species.
+- Allow the group of interest to have an empty cell.
+- Exclude orthogroups with missing genes in any of the other species.
+- The group of interest can either have a gene or be absent.
+5. Save the filtered orthogroups into a new directory, keeping the original TSV structure and column headers.
+---
+<br>
+<br>
+
+
+# Genome Project: Part 5a. Positive selection Workflow
+## Activity Goals:
+- Write down the workflow for the following tasks:
+Create a nucleotide for each single copy Orthogroup (gene family).
+- Give each nucleotide filename a meaningful name: OG0000123_${GENEID}.
+- Make the names in the tree and in the alignments identical.
+- Run MAFFT and PAL2NAL to create a codon alignments for each Single Copy Orthogroup.
+
+
+## Dula's Workflow for Markdown Day 5 assignment
+### Workflow for getting nucleotide sequences from our corresponding species and species code
 needed inputs: {SPECIES}_new_ids_cds.fna and {SPECIES}_headers_index.txt
 
 commands: seqkit fx2tab to create a table with the headers from the headers index file and 	  combine with the cds.fna files 
@@ -581,34 +625,34 @@ Loop (while;read do) to loop it through each species
 
 outputs: A new file ending in a fasta suffix that has a gene and all 15 species orthologue nucleotide sequence within it. Similar to the #orthofinder output but nucleotides seq instead. 
 
-#1. we already have the file with the nucleotide sequences for each species, just the sequences are all combined
-#2. we want to separate each gene and create a new file for each gene that has the corresponding information from all 15 species
-#3. I think we would use the {SPECIES}_headers_index.txt file and use grep table command to create a new fasta file with renamed gene files
-#4. want to create ~5000 files that corresponds to a single gene and has all 15 species orthologs within the file 
+1. we already have the file with the nucleotide sequences for each species, just the sequences are all combined
+2. we want to separate each gene and create a new file for each gene that has the corresponding information from all 15 species
+3. I think we would use the {SPECIES}_headers_index.txt file and use grep table command to create a new fasta file with renamed gene files
+4. want to create ~5000 files that corresponds to a single gene and has all 15 species orthologs within the file 
 
 
+<br>
+<br>
 
-
-
-# DAY 5: NOMTHANDAZO NSINGO: WORKFLOW ON HOW TO Retrieve Nucleotide Sequences for Single-Copy Orthogroups and Adding Gene Names
+## DAY 5: NOMTHANDAZO NSINGO: WORKFLOW ON HOW TO Retrieve Nucleotide Sequences for Single-Copy Orthogroups and Adding Gene Names
 
 
 Workflow: 
-#1.	Locate the single-copy orthogroup sequences (They are in the analysis directory under Orthofinder)
-#2Locate the original nucleotide sequences ( check on input_data directory, CDS coding sequences)
-#3 Use the header index files (already located in the analysis directory) to rename your files
-#4Combine the nucleotide sequences from all 15 species into one FASTA file for that orthogroup.
-#5	Match protein sequences to nucleotide sequences:
+1.	Locate the single-copy orthogroup sequences (They are in the analysis directory under Orthofinder)
+2. Locate the original nucleotide sequences ( check on input_data directory, CDS coding sequences)
+3. Use the header index files (already located in the analysis directory) to rename your files
+4. Combine the nucleotide sequences from all 15 species into one FASTA file for that orthogroup.
+5. Match protein sequences to nucleotide sequences:
 Extract the corresponding CDS sequences.
-#6Retrieve gene names and rename nucleotide FASTA files
-#7Organize the final output:
-Save all nucleotide FASTA files in a new directory, with one file per single-copy orthogroup.
+6. Retrieve gene names and rename nucleotide FASTA files
+7. Organize the final output: Save all nucleotide FASTA files in a new directory, with one file per single-copy orthogroup.
 
+<br>
+<br>
 
+## Jason Looney md for genomics project 5a
 
-# Jason Looney md for genomics project 5a
-
-## Workflow option
+### Workflow option
 1. Locate Orthofinder's `Single_Copy_Orthologue_Sequences` directory containing protein FASTA files for each single-copy orthogroup (OG).
 2. Locate the renamed CDS FASTA for each of the 15 species and the species-specific header index files created earlier in the project. Make sure protein and CDS headers use the same unique IDs.
 3. For each OG, find the human protein sequence ID (`homSap_...`) and look up that ID in `homSap_headers_index.txt`.
@@ -618,27 +662,30 @@ Save all nucleotide FASTA files in a new directory, with one file per single-cop
 7. Align the cleaned proteins with `mafft --auto`. Convert each protein alignment plus its corresponding unaligned cleaned CDS into a codon alignment with PAL2NAL in FASTA format.
 8. Inspect the codon alignments and confirm that IDs match the future species-tree tip labels before running HyPhy BUSTED in the next stage.
 
-#Files and scripts
+**Files and scripts**
 - `scripts/06_prepare_files.sh`: produces `analysis/selection_analysis/cds_raw/`, `cds_clean/`, `protein_clean/`, and a log.
 - `scripts/07_alignment.sh`: produces `protein_alignments/` and `codon_alignments/`.
 - Expected example: `OG00005_TTC8.fasta` with `>allMis_04586`, `>anaPla_02808`, etc., followed by CDS sequences.
 
-#Commands used
+**Commands used**
 cd ~/btec_640
 git clone https://github.com/liaochenlanruo/PAL2NAL.git
 chmod +x PAL2NAL/pal2nal.pl
 
 
-#commands inside the workflow
+**commands inside the workflow**
 seqkit replace -s -p '\*$' -r '' input_protein.fa > protein_clean.fasta
 seqkit replace -s -p '(?i)(TAA|TAG|TGA)$' -r '' input_cds.fasta > cds_clean.fasta
 mafft --auto protein_clean.fasta > protein.aln
 perl ~/btec_640/PAL2NAL/pal2nal.pl protein.aln cds_clean.fasta -output fasta > codon.fasta
 
-#summary
+**summary**
 Once generated nucleotide FASTA files for each single-copy orthogroup are created, the sequences will be validated to ensure that each file contain 15 species, sequence identifiers are consistent between nucleotide and protein datasets. Stop codons will be removed from working copies without altering the original OrthoFinder files. Protein sequences will be aligned using MAFFT, then codon-aware nucleotide alignment using PAL2NAL. The codon alignments will be checked for ORF, missing sequence, internal stop codons, matching phylogenetic tree labels. Validated alignments will be organized by orthogroup ID and gene name for subsequent positive-selection analysis using HyPhy BUSTED.
 
-# Amber's Workflow
+<br>
+<br>
+
+## Amber's Workflow
 Which will be your working directory for the selection analysis.
 analysis/selection_analysis
 
@@ -674,7 +721,10 @@ Make the names in the tree and in the alignments identical.
 
 Create a loop using files in Single_Copy_Orthologue_Sequences
 
-# Ciara's workflow
+<br>
+<br>
+
+## Ciara's Project 5a Workflow
 
 1. Open Single_Copy_Orthologue_Sequences to find single gene copies (OG fa files)
 2. Inside each orthogroup files find the species headers (homSap, musMus, bosTau)
@@ -686,6 +736,10 @@ Create a loop using files in Single_Copy_Orthologue_Sequences
 8. Read through each sequences again and verify if the end of the sequence is a stop codon (TAA, TAG, TGA) and remove them
 9. Use MAFFT and PAL2NAL to align proteins
 
+---
+<br>
+<br>
+
 # script markdown
 Step 1: Define directories and input files
 
@@ -694,3 +748,38 @@ Locate the Single_Copy_Orthologue_Sequences directory containing protein FASTA f
 Define separate directories for selection analysis, input data, and output data.
 Identify the species-specific CDS files containing nucleotide sequences with shortened headers.
 Create the required directories using mkdir -p.
+
+Variables:
+PROJECT: Main directory containing the mammalian genomics project.
+ORTHO_SC: Directory containing single-copy orthologue protein sequences generated by OrthoFinder.
+SEL: Directory for selection analysis.
+IN: Input data directory.
+OUT: Output data directory.
+FILE: Variable referencing a CDS file.
+
+Step 2: create input and output files, combine CDS files
+
+mkdir -p "$SEL" "$IN" "$OUT" creates the directories for analysis
+for FILE in *.fasta; do
+    seqkit seq "$FILE" >> ./input_data/combined.fasta
+done
+
+This step loops through FASTA files in the directory and uses seqkit seq to extract their sequences and append them to combined fasta.
+
+The following line combines CDS files containing shortened sequence headers and selected longest sequences:
+cat *_new_ids_cds.fna > all_species_cds.fna
+This creates a combined nucleotide sequence file containing CDS sequences from multiple mammalian species.
+
+Step 3: Extract Orthogroup Sequence Headers
+
+seqkit seq -n ORTHO_SC/OG0001.fa > OG001_headers.txt
+
+This line extracts sequence identifiers from orthogroup OG0001.fa and saves them to OG001_headers.txt.
+These identifiers are used to identify the corresponding nucleotide CDS sequences for the orthogroup.
+
+Step 4: Iteration through the orthograph files
+
+for file in ORTHO_SC/*.fa; do
+
+This is a loop processing individual single-copy orthogroup FASTA files.
+Each orthogroup represents a set of orthologous sequences that can be compared across mammalian species.
