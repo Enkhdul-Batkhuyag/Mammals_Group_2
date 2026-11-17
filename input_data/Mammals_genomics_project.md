@@ -577,18 +577,11 @@ Workflow:
 ### 2. How to filter data to get only rows with Orthogroups present in all the species except your group of interest.
 # Workflow2:
 
-1. Navigate to the Phylogenetic_Hierarchical_Orthogroups directory containing the hierarchical orthogroup TSV files.
-
-2. Identify the column corresponding to the group of interest (e.g., anaPla_new_ids_protein).
-
-3. Examine each orthogroup across all species, excluding the group of interest from the filtering process.
-
-4. Apply the following criteria:
-- Retain orthogroups with at least one gene present in every other species.
-- Allow the group of interest to have an empty cell.
-- Exclude orthogroups with missing genes in any of the other species.
-- The group of interest can either have a gene or be absent.
-5. Save the filtered orthogroups into a new directory, keeping the original TSV structure and column headers.
+#a I would navigate to the Phylogenetic_Hierarchical_Orthogroups directory containing the hierarchical orthogroup TSV files.
+#b I would identify the column corresponding to the group of interest (e.g., anaPla_new_ids_protein).
+#c I would examine each orthogroup across all species, excluding the group of interest from the filtering process.
+#d I would retain orthogroups with atleast one gene of interest in every species
+#e I would save the filtered orthogroups into a new directory, keeping the original TSV structure and column headers.
 
 # Dula's Workflow for Markdown Day 4 
 ## Workflow to filter data to get single copy orthologs present in all species
