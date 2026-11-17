@@ -549,8 +549,15 @@ use it? For which step?
 <br>
 
 
+# Genome Project: Part 5a. Positive selection Workflow
+## Activity Goals:
+- Write down the workflow for the following tasks:
+Create a nucleotide for each single copy Orthogroup (gene family).
+- Give each nucleotide filename a meaningful name: OG0000123_${GENEID}.
+- Make the names in the tree and in the alignments identical.
+- Run MAFFT and PAL2NAL to create a codon alignments for each Single Copy Orthogroup.
 
-# NOMTHANDAZO NSINGO Day 4 : DIRECTORIES I ANALYZED ARE Phylogenetic_Hierarchical_Orthogroups and Phylogenetically_Misplaced_Genes
+## NOMTHANDAZO NSINGO Day 4 : DIRECTORIES I ANALYZED ARE Phylogenetic_Hierarchical_Orthogroups and Phylogenetically_Misplaced_Genes
 
 ### 1.How would you filter the the data to get only rows with single copy orthologs present in ALL the species.
 
@@ -594,8 +601,8 @@ Workflow:
 - The group of interest can either have a gene or be absent.
 5. Save the filtered orthogroups into a new directory, keeping the original TSV structure and column headers.
 
-# Dula's Workflow for Markdown Day 5 assignment
-## Workflow for getting nucleotide sequences from our corresponding species and species code
+## Dula's Workflow for Markdown Day 5 assignment
+### Workflow for getting nucleotide sequences from our corresponding species and species code
 needed inputs: {SPECIES}_new_ids_cds.fna and {SPECIES}_headers_index.txt
 
 commands: seqkit fx2tab to create a table with the headers from the headers index file and 	  combine with the cds.fna files 
@@ -612,7 +619,7 @@ outputs: A new file ending in a fasta suffix that has a gene and all 15 species 
 <br>
 <br>
 
-# DAY 5: NOMTHANDAZO NSINGO: WORKFLOW ON HOW TO Retrieve Nucleotide Sequences for Single-Copy Orthogroups and Adding Gene Names
+## DAY 5: NOMTHANDAZO NSINGO: WORKFLOW ON HOW TO Retrieve Nucleotide Sequences for Single-Copy Orthogroups and Adding Gene Names
 
 
 Workflow: 
@@ -627,9 +634,9 @@ Extract the corresponding CDS sequences.
 
 
 
-# Jason Looney md for genomics project 5a
+## Jason Looney md for genomics project 5a
 
-## Workflow option
+### Workflow option
 1. Locate Orthofinder's `Single_Copy_Orthologue_Sequences` directory containing protein FASTA files for each single-copy orthogroup (OG).
 2. Locate the renamed CDS FASTA for each of the 15 species and the species-specific header index files created earlier in the project. Make sure protein and CDS headers use the same unique IDs.
 3. For each OG, find the human protein sequence ID (`homSap_...`) and look up that ID in `homSap_headers_index.txt`.
@@ -659,7 +666,7 @@ perl ~/btec_640/PAL2NAL/pal2nal.pl protein.aln cds_clean.fasta -output fasta > c
 **summary**
 Once generated nucleotide FASTA files for each single-copy orthogroup are created, the sequences will be validated to ensure that each file contain 15 species, sequence identifiers are consistent between nucleotide and protein datasets. Stop codons will be removed from working copies without altering the original OrthoFinder files. Protein sequences will be aligned using MAFFT, then codon-aware nucleotide alignment using PAL2NAL. The codon alignments will be checked for ORF, missing sequence, internal stop codons, matching phylogenetic tree labels. Validated alignments will be organized by orthogroup ID and gene name for subsequent positive-selection analysis using HyPhy BUSTED.
 
-# Amber's Workflow
+## Amber's Workflow
 Which will be your working directory for the selection analysis.
 analysis/selection_analysis
 
@@ -695,7 +702,7 @@ Make the names in the tree and in the alignments identical.
 
 Create a loop using files in Single_Copy_Orthologue_Sequences
 
-# Ciara's Project 5a Workflow
+## Ciara's Project 5a Workflow
 
 1. Open Single_Copy_Orthologue_Sequences to find single gene copies (OG fa files)
 2. Inside each orthogroup files find the species headers (homSap, musMus, bosTau)
@@ -708,6 +715,7 @@ Create a loop using files in Single_Copy_Orthologue_Sequences
 9. Use MAFFT and PAL2NAL to align proteins
 
 ---
+
 
 # script markdown
 Step 1: Define directories and input files
