@@ -5,48 +5,47 @@
 # Inputs : Orthofinder single-copy protein files, CDS files (short headers),
 #          ${SPECIES}_headers_index.txt files
 # Outputs: selection_analysis/
-PROJECT=~/btec_640/genome_project/Mammals_Group_2
+PROJECT=~/btec_640/genomics_project/Mammals_Group_2
 ORTHO_SC=${PROJECT}/analysis/orthofinder/Single_Copy_Orthologue_Sequences   # protein files (READ ONLY)
 SEL=${PROJECT}/analysis/selection_analysis   # working directory for selection analysis
 IN=${PROJECT}/analysis/selection_analysis/input_data   # working directory for input data
 OUT=${PROJECT}/analysis/selection_analysis/output_data   # working directory for output data
 FILE=${Homo_sapiens_cds} #CDS file variable
+
+
 # STEP 1. CREATE DIRECTORIES
 
-mkdir -p "${SEL}" "${IN}" "${OUT}"
+mkdir -p "${SEL}" "${IN}" "${OUT}" "${CDS}"
 
-# STEP 2. COMBINE ALL CDS FILES INTO ONE FILE (one place to look up any ID)
-for FILE in *.fasta; do
-    seqkit seq "$FILE" >> /input_data/combined.fasta
-done
+#Combine your cds files make sure that you are using the ones with the short headers and longest
 
+cat ${ANALYSIS}/*_new_ids_cds.fna > ${IN}/all_species_cds.fna
 
-#Combine your cds files make sure tht you are using the ones with hte short headers and longest
+#Example
+#seqkit -n -i ${ORTHO_SC}/OG0001.fa > OG001_headers.txt
 
-cat *_new_ids_cds.fna > all_species_cds.fna
-
-#Get the list of sequences per OG
-seqkit seq -n ORTHO_SC/OG0001.fa > OG001_headers.txt
-
-#Loop
+#Loop to get the list of sequences per OG
 # -n prints the headers names
 # -i keeps id before first space
-for file in ORTHO_SC/*.fa; do
-    seqkit seq -n -i "$
+for FILE in ${ORTHO_SC}/OG*.fa; do
+#Get orthogroup name from the file name using basename
+OG=$(basname ${FILE} | sed 's/.fa//g')
+    seqkit seq -n -i "${FILE}" > "${SEL}/${OG}_headers.txt"
+    seqkit grep -f ${OG}_headers.txt ${IN}/all_species_cds.fna > ${OG}_nucleotide.fna
+done     
 
-# Script from MD2/Dula's script LINES 32-38
-## Script to add headers for each column
-seqkit stats -T input_data/Homo_sapiens_protein.faa | head -n 1 > output_data/protein_statistics.txt
-# Loop to calculate the statistics with "seqkit" and "stats"
-# Loop through each species' protein file, calculate its statistics with seqkit stats, remove the repeated header (tail -n +2), and add the row to the same file (>>)
-for FILE in input_data/*_protein.faa; do
-    seqkit stats -T "${FILE}" | tail -n +2 >> output_data/protein_statistics.txt
+#New loop to rename the OG_nucleotide files, how to get genID to match
+#assign the file name (OG+gene_name.fasta)
+for FILE in OG*_nucleotide.fna; do
+    # OG name from the file name
+    OG=$(basename ${OG}_nucleotide.fna)
+    GENEID=${}
+    mv "${FILE}" "${OG}_renamed.fasta"
 done
 
 
-seqtkit grep 0G001_headers.txt all_species_cds.fna > OG001_nucleotides.fna
 
-## RENAME
+
 
 
 
