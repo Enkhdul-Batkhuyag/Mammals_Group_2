@@ -746,3 +746,17 @@ This step loops through FASTA files in the directory and uses seqkit seq to extr
 The following line combines CDS files containing shortened sequence headers and selected longest sequences:
 cat *_new_ids_cds.fna > all_species_cds.fna
 This creates a combined nucleotide sequence file containing CDS sequences from multiple mammalian species.
+
+Step 3: Extract Orthogroup Sequence Headers
+
+seqkit seq -n ORTHO_SC/OG0001.fa > OG001_headers.txt
+
+This line extracts sequence identifiers from orthogroup OG0001.fa and saves them to OG001_headers.txt.
+These identifiers are used to identify the corresponding nucleotide CDS sequences for the orthogroup.
+
+Step 4: Iteration through the orthograph files
+
+for file in ORTHO_SC/*.fa; do
+
+This is a loop processing individual single-copy orthogroup FASTA files.
+Each orthogroup represents a set of orthologous sequences that can be compared across mammalian species.
