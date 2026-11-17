@@ -521,9 +521,7 @@ seqkit stats analysis/orthofinder/*.faa
 ```
 ---
 
-### Genome Project 04 Table
-| Directory / file | What is inside? (your own words) | Number of files | Will we
-use it? For which step? 
+
 
 ### Genome Project 04 Table
 
@@ -636,7 +634,8 @@ Extract the corresponding CDS sequences.
 6. Retrieve gene names and rename nucleotide FASTA files
 7. Organize the final output: Save all nucleotide FASTA files in a new directory, with one file per single-copy orthogroup.
 
-
+<br>
+<br>
 
 ## Jason Looney md for genomics project 5a
 
@@ -669,6 +668,9 @@ perl ~/btec_640/PAL2NAL/pal2nal.pl protein.aln cds_clean.fasta -output fasta > c
 
 **summary**
 Once generated nucleotide FASTA files for each single-copy orthogroup are created, the sequences will be validated to ensure that each file contain 15 species, sequence identifiers are consistent between nucleotide and protein datasets. Stop codons will be removed from working copies without altering the original OrthoFinder files. Protein sequences will be aligned using MAFFT, then codon-aware nucleotide alignment using PAL2NAL. The codon alignments will be checked for ORF, missing sequence, internal stop codons, matching phylogenetic tree labels. Validated alignments will be organized by orthogroup ID and gene name for subsequent positive-selection analysis using HyPhy BUSTED.
+
+<br>
+<br>
 
 ## Amber's Workflow
 Which will be your working directory for the selection analysis.
@@ -706,6 +708,9 @@ Make the names in the tree and in the alignments identical.
 
 Create a loop using files in Single_Copy_Orthologue_Sequences
 
+<br>
+<br>
+
 ## Ciara's Project 5a Workflow
 
 1. Open Single_Copy_Orthologue_Sequences to find single gene copies (OG fa files)
@@ -719,7 +724,8 @@ Create a loop using files in Single_Copy_Orthologue_Sequences
 9. Use MAFFT and PAL2NAL to align proteins
 
 ---
-
+<br>
+<br>
 
 # script markdown
 Step 1: Define directories and input files
