@@ -544,18 +544,9 @@ use it? For which step?
 | `Phylogenetic_Hierarchical_Orthogroups/` | Contains hierarchical orthogroups inferred at evolutionary nodes. | Varies | Optional. Examine gene-family evolution. |
 | `WorkingDirectory/` | Contains intermediate files generated during OrthoFinder processing. | Varies | Usually no. Mainly useful for troubleshooting. |
 | `Log.txt` and `Citation.txt` | Contains the analysis log and software citation information. | 2 | Yes. Document methods, software, and troubleshooting. |
+
 ---
-<br>
-<br>
 
-
-# Genome Project: Part 5a. Positive selection Workflow
-## Activity Goals:
-- Write down the workflow for the following tasks:
-Create a nucleotide for each single copy Orthogroup (gene family).
-- Give each nucleotide filename a meaningful name: OG0000123_${GENEID}.
-- Make the names in the tree and in the alignments identical.
-- Run MAFFT and PAL2NAL to create a codon alignments for each Single Copy Orthogroup.
 
 ## NOMTHANDAZO NSINGO Day 4 : DIRECTORIES I ANALYZED ARE Phylogenetic_Hierarchical_Orthogroups and Phylogenetically_Misplaced_Genes
 
@@ -600,6 +591,19 @@ Workflow:
 - Exclude orthogroups with missing genes in any of the other species.
 - The group of interest can either have a gene or be absent.
 5. Save the filtered orthogroups into a new directory, keeping the original TSV structure and column headers.
+---
+<br>
+<br>
+
+
+# Genome Project: Part 5a. Positive selection Workflow
+## Activity Goals:
+- Write down the workflow for the following tasks:
+Create a nucleotide for each single copy Orthogroup (gene family).
+- Give each nucleotide filename a meaningful name: OG0000123_${GENEID}.
+- Make the names in the tree and in the alignments identical.
+- Run MAFFT and PAL2NAL to create a codon alignments for each Single Copy Orthogroup.
+
 
 ## Dula's Workflow for Markdown Day 5 assignment
 ### Workflow for getting nucleotide sequences from our corresponding species and species code
