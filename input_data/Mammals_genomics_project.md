@@ -589,6 +589,23 @@ Workflow:
 - Exclude orthogroups with missing genes in any of the other species.
 - The group of interest can either have a gene or be absent.
 5. Save the filtered orthogroups into a new directory, keeping the original TSV structure and column headers.
+
+<br>
+<br>
+
+## Ciara Project 4 Workflow for Orthogroups_SingleCopyOrthologues.txt and Orthogroup_Sequences
+
+**Orthogroups_SingleCopyOrthologues.txt:** lists Orthogroup IDs that has 1 gene copy in each species
+
+**Orthogroup_Sequences:** has one FASTA file per orthogroup that contains protein sequences
+
+1. Set up output directory 
+2. Read list line by line
+3. For each orthogroup ID from the list, create its corresponding filename (Orthogroup_ID.fa)
+4. Locate the new file and copy it into the new directory
+5. Count the number of files copied into the new directory and verify if it matches the total number of lines (IDs) in the Orthogroups_SingleCopyOrthologues.txt
+6. Confirm if the FASTA files each contains 15 headers (1 for each of the 15 species)
+
 ---
 <br>
 <br>
