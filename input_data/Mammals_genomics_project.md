@@ -570,22 +570,8 @@ Workflow:
 #a I would navigate to the Phylogenetic_Hierarchical_Orthogroups directory containing the hierarchical orthogroup TSV files.
 #b I would identify the column corresponding to the group of interest (e.g., anaPla_new_ids_protein).
 #c I would examine each orthogroup across all species, excluding the group of interest from the filtering process.
-2. Create a new directory called Single_Copy_Orthologs to store the filtered results.
-
-3. Iterate through all the TSV files (N1.tsv–N13.tsv) in the Phylogenetic_Hierarchical_Orthogroups directory.
-
-4. Use AWK with tab-separated fields to examine each orthogroup across all 15 species.
-
-5. Apply the following filtering criteria:
-- Exclude orthogroups with empty cells (missing genes).
-- Exclude orthogroups containing multiple genes in any species.
-- Retain only orthogroups containing exactly one gene from each of the 15 species.
-6. Save the qualifying orthogroups into corresponding TSV files in the Single_Copy_Orthologs directory, preserving the original column headers.
-
-7. Finally, count the number of single-copy orthogroups identified in each output file to assess the filtering results.
-
-Expected outcome: A collection of TSV files containing only single-copy orthologs that are consistently represented across all 15 species.
-
+#d I would exclude orthogroups having multiple genes
+#e I would  retain only orthogroups containing exactly one gene from each of the 15 species.
 
 ### 2. How to filter data to get only rows with Orthogroups present in all the species except your group of interest.
 Workflow:
