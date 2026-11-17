@@ -733,3 +733,16 @@ SEL: Directory for selection analysis.
 IN: Input data directory.
 OUT: Output data directory.
 FILE: Variable referencing a CDS file.
+
+Step 2: create input and output files, combine CDS files
+
+mkdir -p "$SEL" "$IN" "$OUT" creates the directories for analysis
+for FILE in *.fasta; do
+    seqkit seq "$FILE" >> ./input_data/combined.fasta
+done
+
+This step loops through FASTA files in the directory and uses seqkit seq to extract their sequences and append them to combined fasta.
+
+The following line combines CDS files containing shortened sequence headers and selected longest sequences:
+cat *_new_ids_cds.fna > all_species_cds.fna
+This creates a combined nucleotide sequence file containing CDS sequences from multiple mammalian species.
