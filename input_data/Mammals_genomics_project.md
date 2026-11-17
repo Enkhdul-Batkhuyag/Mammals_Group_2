@@ -523,8 +523,7 @@ seqkit stats analysis/orthofinder/*.faa
 
 ### Genome Project 04 Table
 | Directory / file | What is inside? (your own words) | Number of files | Will we
-use it? For which step? |
-| --- | --- | --- | --- |
+use it? For which step? 
 
 ### Genome Project 04 Table
 
@@ -545,12 +544,15 @@ use it? For which step? |
 | `Phylogenetic_Hierarchical_Orthogroups/` | Contains hierarchical orthogroups inferred at evolutionary nodes. | Varies | Optional. Examine gene-family evolution. |
 | `WorkingDirectory/` | Contains intermediate files generated during OrthoFinder processing. | Varies | Usually no. Mainly useful for troubleshooting. |
 | `Log.txt` and `Citation.txt` | Contains the analysis log and software citation information. | 2 | Yes. Document methods, software, and troubleshooting. |
+---
+<br>
+<br>
 
 
 
-#NOMTHANDAZO NSINGO Day 4 : DIRECTORIES I ANALYZED ARE Phylogenetic_Hierarchical_Orthogroups and Phylogenetically_Misplaced_Genes
+# NOMTHANDAZO NSINGO Day 4 : DIRECTORIES I ANALYZED ARE Phylogenetic_Hierarchical_Orthogroups and Phylogenetically_Misplaced_Genes
 
-#1.How would you filter the the data to get only rows with single copy orthologs present in ALL the species.
+### 1.How would you filter the the data to get only rows with single copy orthologs present in ALL the species.
 
 Filtering for Single-Copy Orthologs
 Objective: Identify orthogroups containing exactly one gene from each of the 15 species.
@@ -576,7 +578,7 @@ Workflow:
 Expected outcome: A collection of TSV files containing only single-copy orthologs that are consistently represented across all 15 species.
 
 
-#2. How to filter data to get only rows with Orthogroups present in all the species except your group of interest.
+### 2. How to filter data to get only rows with Orthogroups present in all the species except your group of interest.
 Workflow:
 
 1. Navigate to the Phylogenetic_Hierarchical_Orthogroups directory containing the hierarchical orthogroup TSV files.
@@ -601,28 +603,27 @@ Loop (while;read do) to loop it through each species
 
 outputs: A new file ending in a fasta suffix that has a gene and all 15 species orthologue nucleotide sequence within it. Similar to the #orthofinder output but nucleotides seq instead. 
 
-#1. we already have the file with the nucleotide sequences for each species, just the sequences are all combined
-#2. we want to separate each gene and create a new file for each gene that has the corresponding information from all 15 species
-#3. I think we would use the {SPECIES}_headers_index.txt file and use grep table command to create a new fasta file with renamed gene files
-#4. want to create ~5000 files that corresponds to a single gene and has all 15 species orthologs within the file 
+1. we already have the file with the nucleotide sequences for each species, just the sequences are all combined
+2. we want to separate each gene and create a new file for each gene that has the corresponding information from all 15 species
+3. I think we would use the {SPECIES}_headers_index.txt file and use grep table command to create a new fasta file with renamed gene files
+4. want to create ~5000 files that corresponds to a single gene and has all 15 species orthologs within the file 
 
 
-
-
+<br>
+<br>
 
 # DAY 5: NOMTHANDAZO NSINGO: WORKFLOW ON HOW TO Retrieve Nucleotide Sequences for Single-Copy Orthogroups and Adding Gene Names
 
 
 Workflow: 
-#1.	Locate the single-copy orthogroup sequences (They are in the analysis directory under Orthofinder)
-#2Locate the original nucleotide sequences ( check on input_data directory, CDS coding sequences)
-#3 Use the header index files (already located in the analysis directory) to rename your files
-#4Combine the nucleotide sequences from all 15 species into one FASTA file for that orthogroup.
-#5	Match protein sequences to nucleotide sequences:
+1.	Locate the single-copy orthogroup sequences (They are in the analysis directory under Orthofinder)
+2. Locate the original nucleotide sequences ( check on input_data directory, CDS coding sequences)
+3. Use the header index files (already located in the analysis directory) to rename your files
+4. Combine the nucleotide sequences from all 15 species into one FASTA file for that orthogroup.
+5. Match protein sequences to nucleotide sequences:
 Extract the corresponding CDS sequences.
-#6Retrieve gene names and rename nucleotide FASTA files
-#7Organize the final output:
-Save all nucleotide FASTA files in a new directory, with one file per single-copy orthogroup.
+6. Retrieve gene names and rename nucleotide FASTA files
+7. Organize the final output: Save all nucleotide FASTA files in a new directory, with one file per single-copy orthogroup.
 
 
 
@@ -638,24 +639,24 @@ Save all nucleotide FASTA files in a new directory, with one file per single-cop
 7. Align the cleaned proteins with `mafft --auto`. Convert each protein alignment plus its corresponding unaligned cleaned CDS into a codon alignment with PAL2NAL in FASTA format.
 8. Inspect the codon alignments and confirm that IDs match the future species-tree tip labels before running HyPhy BUSTED in the next stage.
 
-#Files and scripts
+**Files and scripts**
 - `scripts/06_prepare_files.sh`: produces `analysis/selection_analysis/cds_raw/`, `cds_clean/`, `protein_clean/`, and a log.
 - `scripts/07_alignment.sh`: produces `protein_alignments/` and `codon_alignments/`.
 - Expected example: `OG00005_TTC8.fasta` with `>allMis_04586`, `>anaPla_02808`, etc., followed by CDS sequences.
 
-#Commands used
+**Commands used**
 cd ~/btec_640
 git clone https://github.com/liaochenlanruo/PAL2NAL.git
 chmod +x PAL2NAL/pal2nal.pl
 
 
-#commands inside the workflow
+**commands inside the workflow**
 seqkit replace -s -p '\*$' -r '' input_protein.fa > protein_clean.fasta
 seqkit replace -s -p '(?i)(TAA|TAG|TGA)$' -r '' input_cds.fasta > cds_clean.fasta
 mafft --auto protein_clean.fasta > protein.aln
 perl ~/btec_640/PAL2NAL/pal2nal.pl protein.aln cds_clean.fasta -output fasta > codon.fasta
 
-#summary
+**summary**
 Once generated nucleotide FASTA files for each single-copy orthogroup are created, the sequences will be validated to ensure that each file contain 15 species, sequence identifiers are consistent between nucleotide and protein datasets. Stop codons will be removed from working copies without altering the original OrthoFinder files. Protein sequences will be aligned using MAFFT, then codon-aware nucleotide alignment using PAL2NAL. The codon alignments will be checked for ORF, missing sequence, internal stop codons, matching phylogenetic tree labels. Validated alignments will be organized by orthogroup ID and gene name for subsequent positive-selection analysis using HyPhy BUSTED.
 
 # Amber's Workflow
@@ -694,7 +695,7 @@ Make the names in the tree and in the alignments identical.
 
 Create a loop using files in Single_Copy_Orthologue_Sequences
 
-# Ciara's workflow
+# Ciara's Project 5a Workflow
 
 1. Open Single_Copy_Orthologue_Sequences to find single gene copies (OG fa files)
 2. Inside each orthogroup files find the species headers (homSap, musMus, bosTau)
@@ -705,6 +706,8 @@ Create a loop using files in Single_Copy_Orthologue_Sequences
 7. In the OrthoFinder protein files, read through the sequences and remove all the “ * “ 
 8. Read through each sequences again and verify if the end of the sequence is a stop codon (TAA, TAG, TGA) and remove them
 9. Use MAFFT and PAL2NAL to align proteins
+
+---
 
 # script markdown
 Step 1: Define directories and input files
