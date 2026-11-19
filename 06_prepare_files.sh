@@ -28,13 +28,13 @@ cat ${ANALYSIS}/*_new_ids_cds.fna > ${IN}/all_species_cds.fna
 #Loop to get the list of sequences per OG
 # -n prints the headers names
 # -i keeps id before first space
-for FILE in ${ORTHO_SC}/OG*.fa; do
+for FILE in ${ORTHO_SC}/OG*; do
 #Get orthogroup name from the file name using basename
 OG=$(basename ${FILE} | sed 's/.fa//g')
 HUMAN_ID=$(seqkit seq -n -i ${FILE} | grep 'homSap')
     seqkit seq -n -i "${FILE}" > "${SEL}/${OG}_headers.txt"
     seqkit grep -f ${SEL}/${OG}_headers.txt ${IN}/all_species_cds.fna > ${IN}/${OG}_nucleotide.fna
-GENE=$(grep -w "${HUMAN_ID}" homSap_headers_index.txt | grep -o 'gene=[^]]*' | sed 's/gene=//g')
+GENE=$(grep -w "${HUMAN_ID}" ${ANALYSIS}/homSap_headers_index.txt | grep -o 'gene=[^]]*' | sed 's/gene=//g')
 mv ${IN}/${OG}_nucleotide.fna ${IN}/${OG}_${GENE}.fasta
 done     
     
