@@ -589,6 +589,58 @@ Workflow:
 3. Using awk again but defining a new variable for the Mammalian group (ex. GROUP= "homSap, musMus, bosTau") and use that variable as a filter for the header within the Orthogroup
 4. Create a new file that has genes that are absent in Mammals but present in other groups(ex. absent_in_Mammals.tsv)
 5. We can then filter the new file for columns that has Mammals and keep rows where there is a 0 for our group and all others having at least 1 
+## Ciara Project 4 Workflow for Orthogroups_SingleCopyOrthologues.txt and Orthogroup_Sequences
+
+**Orthogroups_SingleCopyOrthologues.txt:** lists Orthogroup IDs that has 1 gene copy in each species
+
+**Orthogroup_Sequences:** has one FASTA file per orthogroup that contains protein sequences
+
+1. Set up output directory 
+2. Read list line by line
+3. For each orthogroup ID from the list, create its corresponding filename (Orthogroup_ID.fa)
+4. Locate the new file and copy it into the new directory
+5. Count the number of files copied into the new directory and verify if it matches the total number of lines (IDs) in the Orthogroups_SingleCopyOrthologues.txt
+6. Confirm if the FASTA files each contains 15 headers (1 for each of the 15 species)
+
+---
+<br>
+<br>
+
+## Jason's project 4 workflow:
+Step 1: Examine the orthogroup gene count table
+Open the orthogroup gene count dataset.
+Identify the columns corresponding to each species.
+Determine which columns contain orthogroup identifiers, gene counts, and total gene counts.
+Confirm that each row represents an individual orthogroup.
+
+Step 2: Evaluate gene copy numbers
+Examine the gene count for each species within an orthogroup.
+Determine whether every species contains exactly one gene copy.
+Exclude orthogroups containing zero copies in any species.
+Exclude orthogroups containing multiple copies in any species
+
+Step 3: Apply filtering criteria
+Retain orthogroups where every species has a gene count equal to 1.
+Remove orthogroups where at least one species has a gene count different from 1.
+Ensure that the filtering process evaluates all species columns rather than only selected species.
+
+Step 4: Generate the filtered dataset
+Save the retained orthogroups in a separate output file.
+Suggested output filename: OG_single_copy_all.tsv.
+Preserve the original orthogroup identifiers and species gene counts.
+Verify that all retained orthogroups satisfy the single-copy requirement.
+
+Expected Results:
+The resulting dataset will contain orthogroups with exactly one gene copy in every species.These orthogroups represent candidate single-copy ortholog groups and can be used for downstream comparative genomic analyses, including evolutionary comparisons and phylogenetic studies.
+
+
+# Genome Project: Part 5a. Positive selection Workflow
+## Activity Goals:
+- Write down the workflow for the following tasks:
+Create a nucleotide for each single copy Orthogroup (gene family).
+- Give each nucleotide filename a meaningful name: OG0000123_${GENEID}.
+- Make the names in the tree and in the alignments identical.
+- Run MAFFT and PAL2NAL to create a codon alignments for each Single Copy Orthogroup.
 
 
 # Genome Project: Part 5a. Positive selection Workflow
