@@ -32,11 +32,11 @@ for FILE in ${ORTHO_SC}/OG*.fa; do
 OG=$(basename ${FILE} | sed 's/.fa//g')
 HUMAN_ID=$(seqkit seq -n -i ${FILE} | grep 'homSap')
     seqkit seq -n -i "${FILE}" > "${SEL}/${OG}_headers.txt"
-    seqkit grep -f ${OG}_headers.txt ${IN}/all_species_cds.fna > ${OG}_nucleotide.fna
+    seqkit grep -f ${SEL}/${OG}_headers.txt ${IN}/all_species_cds.fna > ${IN}/${OG}_nucleotide.fna
 GENE=$(grep -w "${HUMAN_ID}" homSap_headers_index.txt | grep -o 'gene=[^]]*' | sed 's/gene=//g')
-mv ${OG}_nucleotide.fna ${OG}_${GENE}.fasta
+mv ${IN}/${OG}_nucleotide.fna ${IN}/${OG}_${GENE}.fasta
 done     
-
+    
 #New loop to rename the OG_nucleotide files, how to get genID to match
 #assign the file name (OG+geneID.fasta)
 #need to get second column in species.txt added to the nucleotide.fna
