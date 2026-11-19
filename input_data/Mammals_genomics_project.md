@@ -549,13 +549,6 @@ use it? For which step?
 <br>
 
 
-# Genome Project: Part 5a. Positive selection Workflow
-## Activity Goals:
-- Write down the workflow for the following tasks:
-Create a nucleotide for each single copy Orthogroup (gene family).
-- Give each nucleotide filename a meaningful name: OG0000123_${GENEID}.
-- Make the names in the tree and in the alignments identical.
-- Run MAFFT and PAL2NAL to create a codon alignments for each Single Copy Orthogroup.
 
 ## NOMTHANDAZO NSINGO Day 4 : DIRECTORIES I ANALYZED ARE Phylogenetic_Hierarchical_Orthogroups and Phylogenetically_Misplaced_Genes
 
@@ -597,6 +590,14 @@ Workflow:
 4. Create a new file that has genes that are absent in Mammals but present in other groups(ex. absent_in_Mammals.tsv)
 5. We can then filter the new file for columns that has Mammals and keep rows where there is a 0 for our group and all others having at least 1 
 
+
+# Genome Project: Part 5a. Positive selection Workflow
+## Activity Goals:
+- Write down the workflow for the following tasks:
+Create a nucleotide for each single copy Orthogroup (gene family).
+- Give each nucleotide filename a meaningful name: OG0000123_${GENEID}.
+- Make the names in the tree and in the alignments identical.
+- Run MAFFT and PAL2NAL to create a codon alignments for each Single Copy Orthogroup
 
 ## Dula's Workflow for Markdown Day 5 assignment
 ### Workflow for getting nucleotide sequences from our corresponding species and species code
