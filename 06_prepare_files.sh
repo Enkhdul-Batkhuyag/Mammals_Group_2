@@ -5,12 +5,13 @@
 # Inputs : Orthofinder single-copy protein files, CDS files (short headers),
 #          ${SPECIES}_headers_index.txt files
 # Outputs: selection_analysis/
-PROJECT=~btec_640/genomics_project/Mammals_Group_2
+PROJECT=~/btec_640/genomics_project/Mammals_Group_2
 ORTHO_SC=${PROJECT}/analysis/orthofinder/OrthoFinder/Results_Nov03/Single_Copy_Orthologue_Sequences   # protein files (READ ONLY)
 SEL=${PROJECT}/analysis/selection_analysis   # working directory for selection analysis
 IN=${PROJECT}/analysis/selection_analysis/input_data   # working directory for input data
 OUT=${PROJECT}/analysis/selection_analysis/output_data   # working directory for output data
 FILE=${Homo_sapiens_cds} #CDS file variable
+ANALYSIS=${PROJECT}/analysis
 
 
 # STEP 1. CREATE DIRECTORIES
