@@ -633,7 +633,6 @@ Verify that all retained orthogroups satisfy the single-copy requirement.
 Expected Results:
 The resulting dataset will contain orthogroups with exactly one gene copy in every species.These orthogroups represent candidate single-copy ortholog groups and can be used for downstream comparative genomic analyses, including evolutionary comparisons and phylogenetic studies.
 
-
 # Genome Project: Part 5a. Positive selection Workflow
 ## Activity Goals:
 - Write down the workflow for the following tasks:
