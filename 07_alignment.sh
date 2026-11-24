@@ -11,7 +11,7 @@
 PAL2NAL=~/btec_640/genomics_project/Mammals_Group_2/PAL2NAL$ #(step 3a - genome_project_05.md)
 ORTHODIR=~/btec_640/genomics_project/Mammals_Group_2/analysis/orthofinder/OrthoFinder/Results_Nov03/Single_Copy_Orthologue_Sequences$ 
 CDS_DIR=~/btec_640/genomics_project/Mammals_Group_2/analysis/selection_analysis/input_data
-SELECTION_DIR=#Write the COMPLETE path to where you want to run the selection analysis
+SELECTION_DIR=~/btec_640/genomics_project/Mammals_Group_2/analysis/selection_analysis/Alignment_data
 
 
 ## Create a log file with all the Orthogroups names to assign a PREFIX
