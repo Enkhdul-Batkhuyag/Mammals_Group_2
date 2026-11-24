@@ -8,17 +8,29 @@
 
 
 ### Variables
-PAL2NAL=~/btec_640/genomics_project/Mammals_Group_2/PAL2NAL$ #(step 3a - genome_project_05.md)
-ORTHODIR=~/btec_640/genomics_project/Mammals_Group_2/analysis/orthofinder/OrthoFinder/Results_Nov03/Single_Copy_Orthologue_Sequences$ 
+PAL2NAL=~/btec_640/genomics_project/Mammals_Group_2/PAL2NAL.pl #(step 3a - genome_project_05.md)
+ORTHODIR=~/btec_640/genomics_project/Mammals_Group_2/analysis/orthofinder/OrthoFinder/Results_Nov03/Single_Copy_Orthologue_Sequences 
 CDS_DIR=~/btec_640/genomics_project/Mammals_Group_2/analysis/selection_analysis/input_data
 SELECTION_DIR=~/btec_640/genomics_project/Mammals_Group_2/analysis/selection_analysis/Alignment_data
 
 
 ## Create a log file with all the Orthogroups names to assign a PREFIX
 
-ls ${ORTHODIR} | sed 's/\.fa$//' > ${SELECTION_DIR}/OG_prefix.txt
+
+
+
+ls ${CDS_DIR} | sed 's/\.fasta$//' > ${SELECTION_DIR}/OG_prefix.txt
 
 # Remove stop codons and make alignments
+
+
+ #Remove the * (stop codon) at the end of the PROTEIN sequence file
+cat OG_prefix.fa | while read NAME do;
+seqkit replace -s -p '\*$' -r '' ${NAME}_protein.fna > $SELECTION_DIR/${NAME}_nostop.fna
+
+# CDS: remove the last 3 nucleotides if they correspond to a stop codon at the end  of each sequence
+seqkit replace -s -p '(?i)(TAA|TAG|TGA)$' -r '' ${YOUR_NUCLEOTIDE_FILE_FROM_STEP_2a} > ${NUCLEOTIDE_WITHOUT_STOP_CODON_OUTPUT}.fasta
+
 
 while read -r PREFIX
 do
