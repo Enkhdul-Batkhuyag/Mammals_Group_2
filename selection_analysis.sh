@@ -21,12 +21,14 @@ mkdir -p ${OUTDIR}
 
 #loop through every alignment files
 for FILE in ${ALIGNDIR}/*_final_aln.fasta; do
-   PREFIX=$(basename "${FILE}" _final_aln.fasta)
-done
+   PREFIX=$(basename ${FILE} | sed 's/_final_aln.fasta//g') #extract the prefix from the file name
+
 
 #run hyphy busted for each alignment file
 hyphy CPU=2 busted \
-   --alignment ${FILE} \
+   --alignment ${ALIGNDIR}/${FILE} \
    --tree ${TREE_FILE} \
    --branches Foreground \
    --output ${OUTDIR}/${PREFIX}_busted.json
+
+   done
