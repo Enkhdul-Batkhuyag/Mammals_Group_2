@@ -10,7 +10,7 @@
 ### Variables
 PAL2NAL=~/btec_640/genomics_project/Mammals_Group_2/PAL2NAL$ #(step 3a - genome_project_05.md)
 ORTHODIR=~/btec_640/genomics_project/Mammals_Group_2/analysis/orthofinder/OrthoFinder/Results_Nov03/Single_Copy_Orthologue_Sequences$ 
-CDS_DIR=#Write the COMPLETE path to the directory where you saved the nucleotides files that you created in step 2a from genome_project_05.md
+CDS_DIR=~/btec_640/genomics_project/Mammals_Group_2/analysis/selection_analysis/input_data
 SELECTION_DIR=#Write the COMPLETE path to where you want to run the selection analysis
 
 
