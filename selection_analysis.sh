@@ -1,9 +1,8 @@
 #!/bin/bash
 #---------------------------------------------------#
 # Selection Analysis Script
-# Authors:
+# Author: Ciara Briones
 #   - Enkhdul Batkhuyag
-#   - Ciara Briones
 #   - Nomthandanzo Nsingo
 #   - Jason Looney
 #   - Amber Wright
@@ -25,7 +24,7 @@ for FILE in ${ALIGNDIR}/*_final_aln.fasta; do
 
 
 #run hyphy busted for each alignment file
-hyphy CPU=2 busted \
+hyphy CPU=1 busted \
    --alignment ${ALIGNDIR}/${FILE} \
    --tree ${TREE_FILE} \
    --branches Foreground \
