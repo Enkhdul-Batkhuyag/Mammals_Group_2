@@ -4,7 +4,7 @@
 # Authors:
 #   - Enkhdul Batkhuyag
 #   - Ciara Briones
-#   - Nomthandanzo
+#   - Nomthandanzo Nsingo
 #   - Jason Looney
 #   - Amber Wright
 # Version 1.0 23 Nov 2026
@@ -31,4 +31,4 @@ hyphy CPU=2 busted \
    --branches Foreground \
    --output ${OUTDIR}/${PREFIX}_busted.json
 
-   done
+   done     
