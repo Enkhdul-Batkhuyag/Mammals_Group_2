@@ -26,3 +26,5 @@ batch3: Amber
 batch4: Dula
 
 scp -r -P 2012 cbriones3@tule:/data/btec_640/genomics_project/Mammals_Group_2/analysis/selection_analysis/input_data/[batch#] .
+
+PW: 20830210
