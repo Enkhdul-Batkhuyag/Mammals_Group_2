@@ -11,7 +11,7 @@
 
 #Define variables
 WORKDIR=/btec_640/genomics_project/Mammals_Group_2
-ALIGNDIR= ${WORKDIR}/analysis/selection_analysis/input_data 
+ALIGNDIR= ${WORKDIR}/analysis/selection_analysis/input_data/
 TREE_FILE= ${WORKDIR}/analysis/mammals_tree.nwk #where the species tree is saved
 OUTDIR= ${WORKDIR}/analysis/selection_analysis/busted_results #where JSON file will be saved
 
