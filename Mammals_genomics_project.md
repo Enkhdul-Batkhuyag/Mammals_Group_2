@@ -818,3 +818,48 @@ seqkit grep -f ${SEL}/${OG}_headers.txt ${IN}/all_species_cds.fna > ${IN}/${OG}_
 
 This step pulls every sequence whose IDs is in that list out of the pooled CDS file. Because the proteins and the CDS share the same IDs, you get the 15 DNA sequences that match the 15 proteins in this orthogroup.
 ````
+ <br>
+ <br>
+
+# Genome Project: Part 5b. Selection Analysis
+### Project Question: Which genes evolved under positive selection in our group?
+
+To answer it we will use ```BUSTED``` (Branch-site Unrestricted Statistical Test for Episodic Diversification) from ```HyPhy```.
+
+| | File | Example |
+| --- | --- | --- |
+| Input 1 | Codon alignment (no stop codons, headers = species codes) | `OG0011263_GENENAME_final_aln.fasta` |
+| Input 2 | Tree with `{Foreground}` labels (same names as the alignment!) | `mammalia_foreground.nwk` |
+| Output | Results in JSON format | `OG0011263_GENENAME_busted.json` |
+
+<br>
+<br>
+
+```bash
+The command to run hyphy is:
+
+hyphy CPU=2 busted \
+--alignment OG0011263_final_aln.fasta \
+--tree mammalia_foreground.nwk \
+--branches Foreground \
+--output OG0011263_busted.json
+```
+
+## Script:
+```bash
+#Define variables!
+
+#loop through every alignment files
+for FILE in ${ALIGNDIR}/*_final_aln.fasta; do
+   PREFIX=$(basename ${FILE} | sed 's/_final_aln.fasta//g') #extract the prefix from each file name
+
+
+#run hyphy busted for each alignment file
+hyphy CPU=1 busted \
+   --alignment ${FILE} \
+   --tree ${TREE_FILE} \
+   --branches Foreground \
+   --output ${OUTDIR}/${PREFIX}_busted.json
+
+   done     
+```
