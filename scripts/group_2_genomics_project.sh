@@ -4,8 +4,7 @@
 #---------------------------------------------------#
 #group_2_genomics_project.sh
 #---------------------------------------------------#
-# Authors:
-#   - Enkhdul Batkhuyag
+# Author: Enkhdul Batkhuyag
 #   - Ciara Briones 
 #   - Nomthandanzo 
 #   - Jason Looney
