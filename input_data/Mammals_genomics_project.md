@@ -813,6 +813,7 @@ done
 ````
 ```` 
 The key step is 
+
 seqkit grep -f ${SEL}/${OG}_headers.txt ${IN}/all_species_cds.fna > ${IN}/${OG}_nucleotide.fna
 
 This step pulls every sequence whose IDs is in that list out of the pooled CDS file. Because the proteins and the CDS share the same IDs, you get the 15 DNA sequences that match the 15 proteins in this orthogroup.
