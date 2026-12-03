@@ -17,3 +17,14 @@ Nomthandazo Nsingo
 
 scp -r -P 2014 ebatkhuyag@tule:/data/btec_640/genomics_project/Mammals_Group_2/analysis/orthofinder/OrthoFinder/Results_Nov03/ .
 scp -r -P 2014 ebatkhuyag@tule:/data/btec_640/genomics_project/Mammals_Group_2/analysis/orthofinder/OrthoFinder/Results_Nov03/FILENAME .
+
+
+File: selection_analysis.sh
+batch1: Ciara xak
+batch2: Nomthie xaj
+batch3: Amber xai
+batch4: Dula xah
+
+scp -r -P 2012 cbriones3@tule:/data/btec_640/genomics_project/Mammals_Group_2/analysis/selection_analysis/input_data/[batch#] .
+
+PW: 20830210

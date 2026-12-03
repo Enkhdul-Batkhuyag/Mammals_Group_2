@@ -774,3 +774,91 @@ Locate the Single_Copy_Orthologue_Sequences directory containing protein FASTA f
 Define separate directories for selection analysis, input data, and output data.
 Identify the species-specific CDS files containing nucleotide sequences with shortened headers.
 Create the required directories using mkdir -p.
+
+---
+# Markdown (genomics_project_05a)
+## Script name: 06_prepare_files.sh
+### This script takes every single-copy orthologs and creates a new FASTA file with the corresponding Gene ID and nucelotide sequence
+#### This is very similar to already existing protein files (.fa) with corresponding gene IDs but instead of the protein sequences it is the nucleotide sequence
+First we make new directories and sub-directories 
+
+    - selection_analysis
+       - input_data
+       - output_data
+We define new variables 
+    - FILE = {Homo_sapiens_cds} 
+  
+We combine all the cds files to have a file with the longest sequence and short headers
+
+```bash
+cat ${ANALYSIS}/*_new_ids_cds.fna > ${IN}/all_species_cds.fna
+# Example seqkit -n -i ${ORTHO_SC}/OG0001.fa . OG0001_headers.txt
+````
+Then we created a loop to get the list of sequences per OG
+
+
+    -n flag prints the headers names
+    -i keeps id before the first space
+    
+````bash 
+for FILE in ${ORTHO_SC}/OG*; do
+#Get orthogroup name from the file name using basename
+OG=$(basename ${FILE} | sed 's/.fa//g')  #basename removes the folder path and sed removes the .fa leaving only the gene ID (ex. OG000005)
+HUMAN_ID=$(seqkit seq -n -i ${FILE} | grep 'homSap') # keeps only human ones (ex homSap_00012)
+    seqkit seq -n -i "${FILE}" > "${SEL}/${OG}_headers.txt" # saves all 15 IDs in the orthogroup to a list file
+    seqkit grep -f ${SEL}/${OG}_headers.txt ${IN}/all_species_cds.fna > ${IN}/${OG}_nucleotide.fna
+GENE=$(grep -w "${HUMAN_ID}" ${ANALYSIS}/homSap_headers_index.txt | grep -o 'gene=[^]]*' | sed 's/gene=//g')
+mv ${IN}/${OG}_nucleotide.fna ${IN}/${OG}_${GENE}.fasta
+done 
+````
+```` 
+The key step is 
+seqkit grep -f ${SEL}/${OG}_headers.txt ${IN}/all_species_cds.fna > ${IN}/${OG}_nucleotide.fna
+
+This step pulls every sequence whose IDs is in that list out of the pooled CDS file. Because the proteins and the CDS share the same IDs, you get the 15 DNA sequences that match the 15 proteins in this orthogroup.
+````
+ <br>
+ <br>
+
+# Genome Project: Part 5b. Selection Analysis
+### Project Question: Which genes evolved under positive selection in our group?
+
+To answer it we will use ```BUSTED``` (Branch-site Unrestricted Statistical Test for Episodic Diversification) from ```HyPhy```.
+
+| | File | Example |
+| --- | --- | --- |
+| Input 1 | Codon alignment (no stop codons, headers = species codes) | `OG0011263_GENENAME_final_aln.fasta` |
+| Input 2 | Tree with `{Foreground}` labels (same names as the alignment!) | `mammalia_foreground.nwk` |
+| Output | Results in JSON format | `OG0011263_GENENAME_busted.json` |
+
+<br>
+<br>
+
+```bash
+The command to run hyphy is:
+
+hyphy CPU=2 busted \
+--alignment OG0011263_final_aln.fasta \
+--tree mammalia_foreground.nwk \
+--branches Foreground \
+--output OG0011263_busted.json
+```
+
+## Script:
+```bash
+#Define variables!
+
+#loop through every alignment files
+for FILE in ${ALIGNDIR}/*_final_aln.fasta; do
+   PREFIX=$(basename ${FILE} | sed 's/_final_aln.fasta//g') #extract the prefix from each file name
+
+
+#run hyphy busted for each alignment file
+hyphy CPU=1 busted \
+   --alignment ${FILE} \
+   --tree ${TREE_FILE} \
+   --branches Foreground \
+   --output ${OUTDIR}/${PREFIX}_busted.json
+
+   done     
+```
