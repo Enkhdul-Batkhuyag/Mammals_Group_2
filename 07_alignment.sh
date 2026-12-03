@@ -16,9 +16,6 @@ SELECTION_DIR=~/btec_640/genomics_project/Mammals_Group_2/analysis/selection_ana
 
 ## Create a log file with all the Orthogroups names to assign a PREFIX
 
-
-
-
 ls ${CDS_DIR} | sed 's/\.fasta$//' > ${SELECTION_DIR}/OG_prefix.txt
 
 # Remove stop codons and make alignments
