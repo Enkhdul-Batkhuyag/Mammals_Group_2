@@ -20,7 +20,7 @@ mkdir -p ${OUTDIR}
 
 #loop through every alignment files
 for FILE in ${ALIGNDIR}/*_final_aln.fasta; do
-   PREFIX=$(basename ${FILE} | sed 's/_final_aln.fasta//g') #extract the prefix from the file name
+   PREFIX=$(basename ${FILE} | sed 's/_final_aln.fasta//g') #extract the prefix from each file name
 
 
 #run hyphy busted for each alignment file
