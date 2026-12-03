@@ -17,11 +17,7 @@ SELECTION_DIR=~/btec_640/genomics_project/Mammals_Group_2/analysis/selection_ana
 mkdir -p ${SELECTION_DIR}
 ## Create a log file with all the Orthogroups names to assign a PREFIX
 
-<<<<<<< HEAD:07_alignment.sh
 ls ${CDS_DIR} | sed 's/\.fasta$//' > ${SELECTION_DIR}/OG_prefix.txt
-=======
-ls ${CDS_DIR} | sed 's/\.fasta//' > ${SELECTION_DIR}/OG_prefix.txt
->>>>>>> 58a0251be3df19b16c6d70316bda3d7884dc5ac3:scripts/07_alignment.sh
 
 # Remove stop codons and make alignments
 
